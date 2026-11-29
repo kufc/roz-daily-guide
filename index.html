@@ -2384,6 +2384,30 @@ var DATA = {
       '1-7f':{ty:'r'},
       '1-7e':{ty:'r'}
     },
+    // 批 25-F：先不交那天，字裡講到「現在去回報／去交／去送」的幾處換字（步驟 id → [{f:欄位,u:[單位],r:[舊,新] 或 x:整則不顯示的那一段, a:1 要全部單位都留到最後才換}]；原本的 act、btn、goal、notes 一個字都不動，換字在 holdSay／holdSayNotes）
+    say:{
+      '1-4a':[{f:'btn',u:['1-4b'],r:['打好了，去回報','打好了']},{f:'act',u:['1-4b'],r:['下一步回阿伊健回報。','回報留到最後一趟。']}],
+      '1-7d':[{f:'btn',u:['1-7e'],r:['打好了，去回報','打好了']},{f:'act',u:['1-7e'],r:['下一步回麗塔回報。','回報留到最後一趟。']},{f:'notes',u:['bento'],r:['要送皮蒂、波波、特龍的話，下一步「搭火車回鋼都」直接按完成（人已經在鋼都），送便當那一步的格數是從鋼都下車的地方算的，從旅館出發會不一樣，這段沒有算；傑利那天，傑利在艾音貝赫南邊的原野，要再搭火車回艾音貝赫照卡片走，或那一步按「今天不做」；不送便當的話，下一步「用徽章去毀葛」照常做','今天先不交，便當留到最後一趟，下一步「用徽章去毀葛」照常做']},{f:'notes',u:['1-7e','1-7f'],r:['回麗塔、回亞丁的回報那幾步按「今天不做」','最後一趟到麗塔、亞丁那兩站按「今天不做」']}],
+      '2-10c':[{f:'btn',u:['2-10e'],r:['打好了，去回報','打好了']},{f:'act',u:['2-10e'],r:['下一步走回去回報。','回報留到最後一趟。']},{f:'notes',u:['2-10e','2-11'],r:['這裡的回報和「回城回報三個任務」都還沒做，不回去的話那幾步按「今天不做」','這裡的回報和「回城回報三個任務」今天都留到最後一趟，不回去的話到最後一趟那幾站按「今天不做」']},{f:'notes',u:['2-10e'],r:['回去回報，這一步照樣按完成','離開，回報留到最後一趟，這一步照樣按完成']}],
+      '2-11c':[{f:'btn',u:['2-11d'],r:['打好了，去回報','打好了']},{f:'act',u:['2-11d'],r:['下一步回城回報。','回報留到最後一趟。']},{f:'notes',u:['2-11d'],r:['按「打好了，去回報」','按「打好了」']}],
+      '2-14':[{f:'btn',u:['2-15'],r:['打好了，去回報','打好了']},{f:'act',u:['2-15'],r:['下一步搭回程船夫回去回報。','回報留到最後一趟。']}],
+      '2-14a':[{f:'btn',u:['2-15a'],r:['打好了，去回報','打好了']},{f:'act',u:['2-15a'],r:['下一步回去回報。','回報留到最後一趟。']}],
+      '3-10c':[{f:'btn',u:['3-10d'],r:['打好了，去回報','打好了']},{f:'notes',u:['3-10d'],r:['走回洞口去回報（10 格）','走回洞口（10 格）就可以離開，回報留到最後一趟']}],
+      '4-2c':[{f:'btn',u:['4-2d'],r:['打好了，去回報','打好了']},{f:'act',u:['4-2d'],r:['下一步回金成回報。','回報留到最後一趟。']}],
+      '4-3b':[{f:'btn',u:['4-3c'],r:['打好了，去回報','打好了']},{f:'act',u:['4-3c'],r:['下一步回伊姆基回報。','回報留到最後一趟。']}],
+      '2-19b':[{f:'btn',u:['2-19c'],r:['收好了，去回報','收好了']},{f:'notes',u:['2-19c'],r:['按「收好了，去回報」','按「收好了」']}],
+      '1-1':[{f:'notes',u:['bento'],x:'便當送皮蒂、波波、特龍的那陣子'}],
+      '1-7c':[{f:'notes',u:['1-7e','1-7f'],r:['回麗塔、回亞丁的回報那幾步按「今天不做」','最後一趟到麗塔、亞丁那兩站按「今天不做」']},{f:'notes',u:['1-7f'],r:['走回洞口（12 格）去回報','走回洞口（12 格）就可以離開，回報留到最後一趟']}],
+      '1-9':[{f:'notes',u:['bento'],r:['送完皮蒂、波波或特龍才到這一步的話，人在鋼都北邊的原野：沒徽章就走回鋼都搭飛空艇（這段沒有算格數）。','']}],
+      '3-5':[{f:'notes',u:['3-6'],x:'建議站長的任務等交完便當再接'}],
+      '3-7a':[{f:'goal',u:['3-7'],r:['交完站長的任務，旁邊 10 格找學院少女','到站長旁邊 10 格找學院少女（站長的任務今天先不回報）']}],
+      '2-7f':[{f:'notes',u:['2-10d','2-10e','2-11'],r:['這裡的回報和「回城回報三個任務」都還沒做，不回去的話那幾步按「今天不做」','這裡的回報和「回城回報三個任務」今天都留到最後一趟，不回去的話到最後一趟那幾站按「今天不做」']}],
+      '2-10b':[{f:'notes',u:['2-10d','2-11'],r:['這裡的回報和「回城回報三個任務」都還沒做，不回去的話那幾步按「今天不做」','這裡的回報和「回城回報三個任務」今天都留到最後一趟，不回去的話到最後一趟那幾站按「今天不做」']}],
+      '2-10d':[{f:'notes',u:['2-10d','2-11'],a:1,r:['這裡的回報和「回城回報三個任務」都還沒做，不回去的話那幾步按「今天不做」','這裡的回報和「回城回報三個任務」今天都留到最後一趟，不回去的話到最後一趟那幾站按「今天不做」']}],
+      '2-10e':[{f:'notes',u:['2-10e','2-11'],a:1,r:['這裡的回報和「回城回報三個任務」都還沒做，不回去的話那幾步按「今天不做」','這裡的回報和「回城回報三個任務」今天都留到最後一趟，不回去的話到最後一趟那幾站按「今天不做」']}],
+      '2-10f':[{f:'notes',u:['2-10d','2-10e','2-11'],r:['這裡的回報和「回城回報三個任務」都還沒做，不回去的話那幾步按「今天不做」','這裡的回報和「回城回報三個任務」今天都留到最後一趟，不回去的話到最後一趟那幾站按「今天不做」']}],
+      '3-12f':[{f:'notes',u:['3-12f'],r:['打完回報後：','打完之後：']}]
+    },
     dist:{
       'y_frey>y_frey':0,'y_frey>y_alf':1146,'y_frey>y_nest':1525,'y_frey>y_guard':345,'y_frey>y_chief':344,'y_frey>y_tuli':1563,'y_frey>y_acg':730,'y_frey>y_stu':750,'y_frey>y_cat':756,'y_frey>y_mus':1509,'y_frey>y_emi':1449,'y_frey>y_ang':848,
       'y_alf>y_frey':1149,'y_alf>y_alf':0,'y_alf>y_nest':1143,'y_alf>y_guard':1272,'y_alf>y_chief':1271,'y_alf>y_tuli':432,'y_alf>y_acg':559,'y_alf>y_stu':581,'y_alf>y_cat':587,'y_alf>y_mus':747,'y_alf>y_emi':940,'y_alf>y_ang':1055,
@@ -2594,6 +2618,41 @@ function holdBase(o,ch){return !!o&&whenOk(o.when,ch)&&!onceGone(o)&&!huntGated(
 function holdHid(id){var e=holdE(id);return !!e&&(e.ty==='r'||e.ty==='g'||e.ty==='b'||e.ty==='d'||e.ty==='x')&&holdAct(e.u||id);}
 function holdF(s){var e=s?holdE(s.id):null;return (e&&e.ty==='f'&&holdAct(e.u||s.id))?e:null;}
 function holdN(s){var e=s?holdE(s.id):null;return (e&&e.ty==='n'&&holdOn())?e:null;}
+// 批 25-F：先不交那天，字裡講到「現在去回報／去交／去送」的幾處換成「留到最後一趟」。DATA.hold.say[步驟 id]＝[{f:欄位（btn、act、goal、notes）,u:[單位…],a:1（要全部單位都留到最後才換；不寫＝任一個）,r:[舊,新]（換掉那一段）或 x:筆記裡的一段（含這段的整則筆記不顯示）}]；DATA 裡的原文不動
+function holdSayOn(e){
+  var us=e.u,i,n=0;
+  for(i=0;i<us.length;i++){if(holdAct(us[i]))n++;}
+  return e.a?(n===us.length):(n>0);
+}
+function holdSay(sid,f,txt){
+  var d=holdD(),l,i,e;
+  if(typeof txt!=='string'||!d||!d.say||!holdOn()||!Object.prototype.hasOwnProperty.call(d.say,sid))return txt;
+  l=d.say[sid];
+  for(i=0;i<l.length;i++){e=l[i];if(e.f!==f||!e.r||txt.indexOf(e.r[0])<0||!holdSayOn(e))continue;txt=txt.split(e.r[0]).join(e.r[1]);}
+  return txt;
+}
+function holdSayNotes(sid,a){
+  var d=holdD(),l,i,j,e,o,t,hide;
+  if(!a||!d||!d.say||!holdOn()||!Object.prototype.hasOwnProperty.call(d.say,sid))return a;
+  l=d.say[sid];o=[];
+  for(j=0;j<a.length;j++){
+    t=a[j];hide=false;
+    for(i=0;i<l.length&&typeof t==='string';i++){
+      e=l[i];if(e.f!=='notes')continue;
+      if(e.x){if(t.indexOf(e.x)>=0&&holdSayOn(e)){hide=true;break;}}
+      else if(e.r&&t.indexOf(e.r[0])>=0&&holdSayOn(e))t=t.split(e.r[0]).join(e.r[1]);
+    }
+    if(!hide)o.push(t);
+  }
+  return o;
+}
+// 批 25-F（F1）：先不交那天，便當送給誰是皮蒂、波波、特龍（兩支任一支）時，「今天要送便當嗎」不問，一律當成「送」：最後一趟照抽到的人出現便當站，不提醒、不擋路、不出題卡。P.choices.bentoGo 存的值不動；對便當按了〔這一個今天照常交〕就照平常的規則
+function holdGoOn(){return !!(typeof DATA!=='undefined'&&DATA&&DATA.choices&&DATA.choices.bentoGo&&DATA.choices.bentoGo.dep)&&holdOn()&&holdAct('bento');}
+function holdGoApplies(src,c2){
+  var c=DATA.choices.bentoGo,v=c.dep.v,a=src&&src[c.dep.k],b=c2&&c2[c.dep.k],o=c.own;
+  if(!((a&&v.indexOf(a)>=0)||(b&&v.indexOf(b)>=0)))return false;
+  return !(o&&typeof P!=='undefined'&&P&&P.done&&isSkipRec(P.done[o])&&!(src&&src.bentoGo));
+}
 // 今天不存在的最後一趟步驟：沒勾那天全部；勾了那天，玩家按了〔這一個今天照常交〕的那個單位的分身（原步驟回來了，分身不該再被「跳過連鎖」寫紀錄）
 function holdAbsent(it){
   if(!it||!(it.holdOf||it.holdGo||it.holdPot))return false;
@@ -2798,7 +2857,7 @@ function finKind(s){
   var f=s&&s.fin;
   return (f==='arrive'||f==='accept'||f==='give'||f==='reward'||f==='kill')?f:'other';
 }
-function mainLabel(s){var hf=holdF(s);return (hf&&hf.btn)||(s&&s.btn)||FIN_BTN[finKind(s)];}   // 改：批 25-B，先不交那天只打怪的那幾步按鈕只說到打夠
+function mainLabel(s){var hf=holdF(s),b=s&&s.btn;return (hf&&hf.btn)||(b&&holdSay(s.id,'btn',b))||FIN_BTN[finKind(s)];}   // 改：批 25-B，先不交那天只打怪的那幾步按鈕只說到打夠
 function stepList(items,ch){
   var out=[];
   for(var i=0;i<items.length;i++){
@@ -4664,6 +4723,21 @@ var TXT25D={
   holdOn:'今天先不交：勾著',
   tripShort:'最後一趟：還有 {n} 站，估計{t}（估的，沒實測）。'
 };
+// 給玩家看的新字（批 25-F，先不交那天不再叫玩家現在去交；規格在 每日引導_先不交說錯的字_修正規格_批25F_2026-11-29 第三節）
+var TXT25F={
+  goRow:'今天先不交：便當留到最後一趟再送，這題不用選。不想送的話，最後一趟到那一站按「今天不做」。',
+  bentoJerry:'今天先不交：便當帶在身上，最後一趟再走去傑利交。下一步用徽章前往毀葛。',
+  bentoOther:'今天先不交：便當帶在身上，最後一趟再送給{who}。下一步用徽章前往毀葛。',
+  bentoTail:'想今天照常送，按流程表送便當那一行的〔這一個今天照常交〕。'
+};
+// 批 25-F（F2）：先不交那天（便當沒按〔照常交〕），便當送給誰選完後顯示的說明換成「今天先不交…」；〔這一個今天照常交〕按得到的時候才多一句指向它
+function holdChoiceAfter(key,v,lab,after){
+  var t;
+  if(key!=='bento'||!after||!holdOn()||!holdAct('bento'))return after;
+  if(v==='jerry')return TXT25F.bentoJerry;
+  t=TXT25F.bentoOther.split('{who}').join(lab);
+  return holdNoOk('bento')?t+TXT25F.bentoTail:t;
+}
 function holdOnLine(){return (holdD()&&K.hold===true)?'<p class="small holdon">'+esc(TXT25D.holdOn)+'</p>':'';}
 function holdStartNote(){return holdD()?'<p class="small holdstart">'+esc(TXT25D.startNote)+'</p>':'';}
 // 批 25-B：用過先不交嗎（K.hold 或今天凍結的 P.hold 是 true）；每日回報那 6 題靠它決定出不出現
@@ -5391,6 +5465,7 @@ function stepGoalT(s,hero){
   if(noPrevOn(s,hero)&&s.noPrev.goal){g=s.noPrev.goal;t=s.noPrev.t;}
   sw=optSwap(s);if(sw){g=sw.goal;t=sw.t;if(s.goalWalk&&memoOff(s)&&sw.goalWalk){g=sw.goalWalk;t=sw.tWalk||t;}}   // 批 15：上一站是加做步驟（抓書）時換成土黎版的字；改：批 18-A，記點還沒做過且換字有 goalWalk 就用換字的走路版
   hf=holdF(s);if(hf){g=hf.goal;t=hf.t;}   // 批 25-B：先不交那天只打怪的那幾步，目標句與標題只說到打夠
+  g=holdSay(s.id,'goal',g);   // 批 25-F：先不交那天，目標句裡講到現在去交／回報的那一段換字
   w=oneRoleName(s.id);   // 批 22-C（E7）：這一步只有一支要做時，目標句與標題的「兩支都」換成那一支（跟按鈕字 roleLabel 同一種換法）；DATA 的字不動
   if(w){
     if(typeof g==='string')g=g.split('兩支都').join(w);
@@ -5422,7 +5497,7 @@ function noPrevOn(s,hero){
 // 批 12（12-2）：noPrev.notes＝[[原句片段,改成的片段],…]，前一步沒做時換掉 notes 裡的字（3-9「今天的已經交完」）
 // 批 25-B：先不交那天，這一步最前面多一句（f 類：自己的 note 或 TXT25B.fNote；n 類：自己的 note）
 function holdNoteOf(s){var h=holdF(s);if(h)return h.note||TXT25B.fNote.split('{npc}').join(h.npc);h=holdN(s);return h?h.note:'';}
-function stepNotes(s,hero){var a=stepNotes0(s,hero),n=holdNoteOf(s);return n?[n].concat(a||[]):a;}
+function stepNotes(s,hero){var a=holdSayNotes(s.id,stepNotes0(s,hero)),n=holdNoteOf(s);return n?[n].concat(a||[]):a;}   // 改：批 25-F，先不交那天注意事項裡講到現在去交／回報的那幾處換字或不顯示
 function stepNotes0(s,hero){
   var a=s.notes,i,j,o,sw=optSwap(s);
   if(sw&&sw.notes)a=sw.notes;   // 批 15：加做步驟是上一站時換成土黎版的注意（之後的 doorNote／noPrev 照舊）
@@ -5740,6 +5815,7 @@ function triHtml(s,eta,rows){
   rows=rows||['go','act','fin'];
   var sw=optSwap(s),go=sw?sw.go:s.go,wkc=sw?sw.walk:s.walk,ac=sw?sw.act:s.act,hfx=holdF(s);   // 批 15：上一站是加做步驟（抓書）時換成土黎版的字
   if(hfx){if(hfx.go)go=hfx.go;ac=hfx.act||TXT25B.fAct.split('{npc}').join(hfx.npc);}   // 批 25-B：先不交那天只打怪的那幾步，「去哪」「做什麼」只說到打夠
+  ac=holdSay(s.id,'act',ac);   // 批 25-F：先不交那天，「下一步…回報。」換成「回報留到最後一趟。」
   if(!wkc&&(s.holdOf||s.holdGo)&&s.hn&&s.hn[0]!==null)wkc=holdWalkText(s);   // 批 25-B：最後一趟的站，格數照今天實際的上一站查表，查不到寫「沒算」
   var g=go?fmt(go):'這步沒有指定地點';
   var wk=wkc?walkForGo(go,wkc):'';
@@ -6020,6 +6096,7 @@ function choiceUnresolved(key,ch){
 function choiceHtml(key,scope){
   var c=DATA.choices[key];var val=P.choices[key],val2=P.choices2[key];
   var n=c.opts.length,cls=(n===2?'two':n===3?'three':'');
+  if(key==='bentoGo'&&holdGoOn()&&holdGoApplies(P.choices,P.choices2))return '<section class="choice" data-choice="bentoGo"><p class="small">'+esc(TXT25F.goRow)+'</p></section>';   // 批 25-F（F1）：先不交那天這題不問，只說一句
   var h='<section class="choice" data-choice="'+key+'"><h3>'+esc(c.t)+'</h3>';
   // 擁有這題的任務今天兩支都跳過（沒接）：不用選，不擋路
   // 批 14：因上一題的答案作廢（dep）用題目自己的字 voidSay；因已經過了 until 那一步作廢寫另一句
@@ -6032,8 +6109,8 @@ function choiceHtml(key,scope){
   if(!val)h+='<p class="hint">'+(c.hint?esc(c.hint):(isRealDone(P.done[c.own])?'任務說明寫的是誰？點下面一個。':'接到任務後，看任務說明寫誰，再點下面一個。'))+'</p>';
   var after='',after2='',open2=!c.one&&split2Open(key),i;
   for(i=0;i<n;i++){
-    if(val===c.opts[i].v&&c.opts[i].after)after=c.opts[i].after;
-    if(open2&&val2&&val2!==val&&val2===c.opts[i].v&&c.opts[i].after)after2=c.opts[i].after;
+    if(val===c.opts[i].v&&c.opts[i].after)after=holdChoiceAfter(key,c.opts[i].v,c.opts[i].l,c.opts[i].after);   // 改：批 25-F，先不交那天便當送給誰選完後的說明換字
+    if(open2&&val2&&val2!==val&&val2===c.opts[i].v&&c.opts[i].after)after2=holdChoiceAfter(key,c.opts[i].v,c.opts[i].l,c.opts[i].after);
   }
   // 批 9 A5：「兩支抽到不一樣」一直在（還沒選答案時也有）。展開後兩列「流氓抽到：」「祭司抽到：」，兩列都選了才算選完；按「兩支抽到一樣」收回單列
   if(!open2)h+=optRowHtml(c,'pick',key,val,cls);
@@ -6277,6 +6354,7 @@ function dirRowHtml(s,cur){
 // 目錄裡的抽籤題：一行「抽籤：〈題目〉＝〈答案或還沒選〉」，點了才是那一題
 function dirChoiceHtml(key){
   var c=DATA.choices[key],cid='c_'+key,open=!!ui.open[cid],val=P.choices[key],ans='還沒選',i,o=c.opts;
+  if(key==='bentoGo'&&holdGoOn())return holdGoApplies(P.choices,P.choices2)?'<p class="small holdrow" data-hold-go="bentoGo">'+esc(TXT25F.goRow)+'</p>':'';   // 批 25-F（F1）：先不交那天，這題的那一列只剩一句、沒有選項
   if(c.dep&&(depWaiting(key,TC())||voidChoice(key,P.done,P.choices,P.choices2)))return '';   // 批 14：這題等著上一題或已作廢（例：傑利日），全部步驟清單不列這一行
   if(voidChoice(key,P.done,P.choices,P.choices2))ans='今天不用選';
   else if(val){for(i=0;i<o.length;i++){if(o[i].v===val)ans=o[i].l;}}
@@ -6900,7 +6978,7 @@ function choiceFlow(cur){
     its=DATA.segments[i].items;
     for(j=0;j<its.length;j++){
       it=its[j];
-      if(it.kind==='choice')flat.push({c:it.key});
+      if(it.kind==='choice'){if(!(it.key==='bentoGo'&&holdGoOn()))flat.push({c:it.key});}   // 改：批 25-F（F1），先不交那天「要不要送便當」不提醒、不擋路、不放進大卡
       else if(!it.kind&&whenOk(it.when,ch)&&!huntGated(it)){flat.push({s:it.id});if(it.id===cur)ci=flat.length-1;}   // 改：批 21-A 裁決 R11，被等級收起來的打怪步驟不算進去（不然它會把緊接在後面的抽籤擋掉）
     }
   }
@@ -8175,6 +8253,7 @@ function TC(){
   var ch={},k,src=P.choices,c2=P.choices2,p=null;
   for(k in src){if(ownKey(src,k))ch[k]=src[k];}
   for(k in DATA.choices){if(ownKey(DATA.choices,k)&&voidChoice(k,P.done,src,c2))ch[k]='-';}
+  if(holdGoOn()&&holdGoApplies(src,c2))ch.bentoGo='go';   // 批 25-F（F1）：先不交那天，便當是皮蒂、波波、特龍就當「要送」（最後一趟出現便當站）；P.choices 裡存的值不動
   for(k in c2){
     if(!ownKey(c2,k)||ch[k]==='-')continue;
     if(!p){p={};for(var q in ch){if(ownKey(ch,q))p[q]=ch[q];}}
