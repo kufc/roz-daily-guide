@@ -572,6 +572,19 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
 }
 @media (max-width:600px){.actbar .ck.big,.actbar .ck.skipbig{font-size:16px}.actbar .ck.more{min-width:72px}}
 @media (min-width:600px){.mobpick-btns{grid-template-columns:repeat(3,1fr)}.mopts{grid-template-columns:repeat(3,1fr)}.opts{grid-template-columns:repeat(4,1fr)}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.two{grid-template-columns:repeat(2,1fr)}}
+/* 批 27：分頁（每日引導／怪物查詢）。新 class 一律 mt- 開頭，不碰每日引導原有的元素 */
+.mt-tabs{display:flex;gap:6px;margin:0 0 4px}
+.mt-tab{flex:1 1 0;min-width:0;min-height:44px;padding:0 10px;border:2px solid var(--line);background:var(--surface);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink)}
+.mt-tab[aria-pressed="true"]{border-color:var(--accent);border-width:3px;padding:0 9px;background:var(--accent-soft);font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+#monView{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+#monView[hidden]{display:none}
+.mt-view-bar{flex:0 0 auto;padding:max(6px,env(safe-area-inset-top,0px)) 16px 4px;border-bottom:2px solid var(--line);background:var(--bg)}
+.mt-view-bar .mt-tabs{max-width:720px;margin:0 auto}
+.mt-err{flex:0 0 auto;margin:8px 16px 0;padding:10px 12px;border:2px solid var(--danger);border-radius:12px;background:var(--danger-soft);font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mt-err[hidden]{display:none}
+.mt-err span{flex:1 1 220px}
+.mt-retry{min-height:44px;border:2px solid var(--danger);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:700;color:var(--ink)}
+.mt-frame{flex:1 1 auto;min-height:0;width:100%;border:0;background:var(--bg)}
 </style>
 </head>
 <body>
@@ -593,6 +606,10 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
 </header>
 <div class="top" id="topBar">
   <div class="top-inner">
+    <div class="mt-tabs" role="group" aria-label="分頁">
+      <button type="button" class="mt-tab" id="mtTopGuide" aria-pressed="true">每日引導</button>
+      <button type="button" class="mt-tab" id="mtTopMon" aria-pressed="false">怪物查詢</button>
+    </div>
     <div class="route-row">
       <div class="route" id="route"></div>
       <button type="button" class="tbtn helpbtn" id="helpBtn" aria-label="怎麼用">？</button>
@@ -9886,6 +9903,122 @@ document.addEventListener('visibilitychange',function(){
     minuteTick();
   }
 });
+</script>
+<div id="monView" hidden>
+  <div class="mt-view-bar">
+    <div class="mt-tabs" role="group" aria-label="分頁">
+      <button type="button" class="mt-tab" id="mtViewGuide" aria-pressed="false">每日引導</button>
+      <button type="button" class="mt-tab" id="mtViewMon" aria-pressed="true">怪物查詢</button>
+    </div>
+  </div>
+  <div class="mt-err" id="monErr" role="alert" hidden><span>怪物查詢打不開。請確認 monsters.html 跟這個網頁放在同一個資料夾。</span><button type="button" class="mt-retry" id="monRetry">再試一次</button></div>
+  <iframe class="mt-frame" id="monFrame" title="怪物查詢"></iframe>
+</div>
+<script id="monTabJs">
+// 批 27：分頁（每日引導／怪物查詢）。這一段獨立於主程式：不讀不寫任何存檔、不碰主程式的變數與函式。
+(function () {
+  'use strict';
+  var TIMEOUT_MS = 8000;
+  var viewEl = document.getElementById('monView');
+  var frame = document.getElementById('monFrame');
+  var errEl = document.getElementById('monErr');
+  var retryBtn = document.getElementById('monRetry');
+  var topGuide = document.getElementById('mtTopGuide');
+  var topMon = document.getElementById('mtTopMon');
+  var viewGuide = document.getElementById('mtViewGuide');
+  var viewMon = document.getElementById('mtViewMon');
+  if (!viewEl || !frame || !errEl || !retryBtn || !topGuide || !topMon || !viewGuide || !viewMon) return;   // 缺零件就不啟動（每日引導照常能用）
+
+  var isOpen = false, started = false, ready = false, timer = null;
+  var savedX = 0, savedY = 0, savedOverflow = '', lockedInert = [];
+
+  function theme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return (t === 'light' || t === 'dark') ? t : 'auto';
+  }
+  function postTheme() {
+    if (!started) return;
+    try { frame.contentWindow.postMessage({ type: 'roz-theme', theme: theme() }, '*'); } catch (e) { /* 框架還沒準備好就等它的「準備好」訊息再補傳 */ }
+  }
+  function showErr(on) { errEl.hidden = !on; }
+  function arm() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { timer = null; if (!ready) showErr(true); }, TIMEOUT_MS);
+  }
+  function load() {
+    started = true; ready = false;
+    showErr(false);
+    frame.src = 'monsters.html?embed=1&theme=' + theme();
+    arm();
+  }
+  function setPressed(mon) {
+    topGuide.setAttribute('aria-pressed', mon ? 'false' : 'true');
+    topMon.setAttribute('aria-pressed', mon ? 'true' : 'false');
+    viewGuide.setAttribute('aria-pressed', mon ? 'false' : 'true');
+    viewMon.setAttribute('aria-pressed', mon ? 'true' : 'false');
+  }
+
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    savedX = window.scrollX || 0; savedY = window.scrollY || 0;
+    // 鎖住背景捲動；背景（#monView 以外的 body 子元素）設 inert，只記下「自己加的」，關掉時只拿掉這些
+    savedOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    lockedInert = [];
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el === viewEl || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      if (!el.inert) { el.inert = true; lockedInert.push(el); }
+    }
+    viewEl.hidden = false;
+    setPressed(true);
+    if (!started) load(); else if (!ready) arm();
+    try { viewMon.focus({ preventScroll: true }); } catch (e) { viewMon.focus(); }
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    viewEl.hidden = true;
+    for (var i = 0; i < lockedInert.length; i++) lockedInert[i].inert = false;
+    lockedInert = [];
+    document.documentElement.style.overflow = savedOverflow;
+    try { window.scrollTo({ left: savedX, top: savedY, behavior: 'instant' }); } catch (e) { window.scrollTo(savedX, savedY); }
+    setPressed(false);
+    try { topGuide.focus({ preventScroll: true }); } catch (e) { topGuide.focus(); }
+  }
+
+  // 分頁鈕的點擊在這裡就停下來，不讓它冒泡到每日引導掛在 document 上的監聽（那裡會先同步存檔、甚至整頁重新載入）
+  function wire(btn, fn) {
+    btn.addEventListener('click', function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      fn();
+    });
+  }
+  wire(topMon, open);
+  wire(viewGuide, close);
+  wire(topGuide, function () {});
+  wire(viewMon, function () {});
+  wire(retryBtn, load);
+
+  // 框架說它準備好了：只認「這個框架」送來的、而且是 roz-mon-ready 的訊息
+  window.addEventListener('message', function (ev) {
+    if (!ev || !ev.source || ev.source !== frame.contentWindow) return;
+    var d = ev.data;
+    if (!d || d.type !== 'roz-mon-ready') return;
+    ready = true;
+    if (timer) { clearTimeout(timer); timer = null; }
+    showErr(false);
+    postTheme();
+  });
+
+  // 每日引導換主題，框架跟著換
+  try {
+    new MutationObserver(function () { postTheme(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  } catch (e) { /* 沒有 MutationObserver 就只在開啟時帶主題 */ }
+})();
 </script>
 </body>
 </html>
