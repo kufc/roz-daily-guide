@@ -585,6 +585,11 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
 .mt-err span{flex:1 1 220px}
 .mt-retry{min-height:44px;border:2px solid var(--danger);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:700;color:var(--ink)}
 .mt-frame{flex:1 1 auto;min-height:0;width:100%;border:0;background:var(--bg)}
+/* 批 29：露天查詢連結（開新分頁到官方露天商店查詢頁） */
+.mt-link{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;color:var(--ink);white-space:nowrap}
+.mt-ext{font-size:12px;margin-left:2px}
+.mt-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:360px){.mt-tab{font-size:15px;padding:0 6px}.mt-tab[aria-pressed="true"]{padding:0 5px}.mt-ext{margin-left:1px}}
 </style>
 </head>
 <body>
@@ -609,6 +614,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
     <div class="mt-tabs" role="group" aria-label="分頁">
       <button type="button" class="mt-tab" id="mtTopGuide" aria-pressed="true">每日引導</button>
       <button type="button" class="mt-tab" id="mtTopMon" aria-pressed="false">怪物查詢</button>
+      <a class="mt-tab mt-link" id="mtTopShop" href="https://event.gnjoy.com.tw/RoZ/RoZ_ShopSearch" target="_blank" rel="noopener noreferrer">露天查詢<span class="mt-ext" aria-hidden="true">↗</span><span class="mt-sr">（開新分頁到官方網站）</span></a>
     </div>
     <div class="route-row">
       <div class="route" id="route"></div>
@@ -9909,6 +9915,7 @@ document.addEventListener('visibilitychange',function(){
     <div class="mt-tabs" role="group" aria-label="分頁">
       <button type="button" class="mt-tab" id="mtViewGuide" aria-pressed="false">每日引導</button>
       <button type="button" class="mt-tab" id="mtViewMon" aria-pressed="true">怪物查詢</button>
+      <a class="mt-tab mt-link" id="mtViewShop" href="https://event.gnjoy.com.tw/RoZ/RoZ_ShopSearch" target="_blank" rel="noopener noreferrer">露天查詢<span class="mt-ext" aria-hidden="true">↗</span><span class="mt-sr">（開新分頁到官方網站）</span></a>
     </div>
   </div>
   <div class="mt-err" id="monErr" role="alert" hidden><span>怪物查詢打不開。請確認 monsters.html 跟這個網頁放在同一個資料夾。</span><button type="button" class="mt-retry" id="monRetry">再試一次</button></div>
