@@ -12,11 +12,13 @@
   --ink:#101c26;
   --muted:#46586a;
   --line:#c3cfd8;
+  --line-btn:#74838f;
   --accent:#0b5fc4;
   --accent-ink:#ffffff;
   --accent-soft:#dbeafe;
   --ore:#1d4ed8;
   --ok:#17744a;
+  --ok-ink:#ffffff;
   --ok-soft:#d9f2e5;
   --warn:#8a4f00;
   --warn-soft:#ffecc7;
@@ -38,11 +40,13 @@
     --ink:#e9f0f4;
     --muted:#a2b4c0;
     --line:#2f424f;
+    --line-btn:#6f8494;
     --accent:#6db4ff;
     --accent-ink:#06121c;
     --accent-soft:#16365a;
     --ore:#7fb2ff;
     --ok:#5fd697;
+    --ok-ink:#06121c;
     --ok-soft:#133a28;
     --warn:#ffc15e;
     --warn-soft:#3b2b0a;
@@ -64,11 +68,13 @@
   --ink:#e9f0f4;
   --muted:#a2b4c0;
   --line:#2f424f;
+  --line-btn:#6f8494;
   --accent:#6db4ff;
   --accent-ink:#06121c;
   --accent-soft:#16365a;
   --ore:#7fb2ff;
   --ok:#5fd697;
+  --ok-ink:#06121c;
   --ok-soft:#133a28;
   --warn:#ffc15e;
   --warn-soft:#3b2b0a;
@@ -99,7 +105,7 @@ code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monos
 .top-inner{max-width:720px;margin:0 auto;padding:0 16px}
 .head{padding-top:8px}
 .head-row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand{margin:0;font-weight:800;font-size:20px;letter-spacing:.04em}
 .day{font-size:14px;color:var(--muted)}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:4px 0;margin-top:6px}
 .route-row{display:flex;align-items:center;gap:6px}
@@ -139,12 +145,12 @@ code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monos
 .fphd{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--muted)}
 .fplist .cmd{margin:6px 0}
 #helpBtn{flex:0 0 auto;min-width:44px;padding:0}
-.tbtn{min-height:44px;min-width:44px;border:2px solid var(--line);background:var(--surface);border-radius:10px;font-size:14px;padding:0 10px}
+.tbtn{min-height:44px;min-width:44px;border:2px solid var(--line-btn);background:var(--surface);border-radius:10px;font-size:14px;padding:0 10px}
 
 /* 通用元件 */
-.btn{min-height:44px;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:700}
+.btn{min-height:44px;border:2px solid var(--line-btn);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:700}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.danger{border-color:var(--q);color:var(--q)}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
 .btn:active{transform:translateY(1px)}
 .banner{background:var(--warn-soft);color:var(--ink);border:2px solid var(--warn);border-radius:12px;padding:12px 14px;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .banner b{flex:1 1 100%}
@@ -155,7 +161,10 @@ code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monos
 .t-s{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
 .t-i{background:var(--surface2);color:var(--muted);border-color:var(--line)}
 .t-q{background:var(--q-soft);color:var(--q);border-color:var(--q)}
-code.cmd{display:inline;min-height:0;overflow:visible;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;cursor:pointer;word-break:break-all;font-size:.92em}
+/* 批 32-B：來源標籤收起（頁尾「來源標籤」鈕）。只藏出處類的四種；❓（t-q）標的是「這件事還不知道」，是內容不是出處，不藏 */
+:root[data-tags="off"] .tag.t-c,:root[data-tags="off"] .tag.t-t,:root[data-tags="off"] .tag.t-s,:root[data-tags="off"] .tag.t-i{display:none}
+code.cmd{position:relative;display:inline;min-height:0;overflow:visible;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;cursor:pointer;word-break:break-all;font-size:.92em}
+code.cmd::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 
 details.panel{background:var(--surface);border:2px solid var(--line);border-radius:14px;margin:12px 0;box-shadow:var(--shadow)}
 details.panel>summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 14px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -205,7 +214,7 @@ details.panel[open]>summary::before{transform:rotate(90deg)}
 /* 步驟卡 */
 .step{background:var(--surface);border:2px solid var(--line);border-radius:14px;margin:10px 0;box-shadow:var(--shadow);scroll-margin-top:calc(var(--sticky-h,96px) + 8px)}
 .step.current{border-color:var(--accent);border-width:3px}
-.step.done{opacity:.55}
+.step.done{background:var(--surface2);border-style:dashed}
 .sh{display:flex;gap:10px;align-items:flex-start;padding:12px 14px 6px}
 .sid{flex:0 0 auto;font-weight:800;font-size:15px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin-top:3px;font-family:ui-monospace,Consolas,monospace}
 .step.current .sid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -239,16 +248,16 @@ details.panel[open]>summary::before{transform:rotate(90deg)}
 .cmd code{font-size:18px;font-weight:700;word-break:break-all;line-height:1.35}
 .cm-btn{flex:0 0 auto;min-width:76px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;padding:0 10px}
 .cmd.copied{border-color:var(--ok)}
-.cmd.copied .cm-btn{background:var(--ok);color:#fff}
+.cmd.copied .cm-btn{background:var(--ok);color:var(--ok-ink)}
 .dogbtn{margin-top:4px;min-height:44px;border:2px dashed var(--line);background:transparent;border-radius:10px;padding:0 12px;font-size:16px}
 .dogbtn[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:800}
 .notes{margin:8px 0 0;padding-left:20px;font-size:17px}
 .notes li{margin:3px 0}
 .checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ck{min-height:48px;border:2px solid var(--line);background:var(--surface2);border-radius:10px;font-weight:700;font-size:16px;padding:4px 10px}
+.ck{min-height:48px;border:2px solid var(--line-btn);background:var(--surface2);border-radius:10px;font-weight:700;font-size:16px;padding:4px 10px}
 .ck[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .ck.big{flex:1 1 150px;min-height:56px;font-size:19px;font-weight:800}
-.ck.big[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ck.big[aria-pressed="true"]{background:var(--ok);color:var(--ok-ink);border-color:var(--ok)}
 .ck.more{flex:0 0 auto;min-width:96px}
 .ck.more[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
 .ck.skipbig{flex:1 1 150px;min-height:56px;font-size:19px;font-weight:800;background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
@@ -308,7 +317,7 @@ details.panel[open]>summary::before{transform:rotate(90deg)}
 .toast.show.act{pointer-events:none;display:flex;align-items:center;gap:10px;text-align:left}
 .toast.show.act .toastundo{pointer-events:auto}
 .toast.top{bottom:auto;top:calc(var(--sticky-h,96px) + 8px)}
-.toastundo{flex:none;white-space:nowrap;margin-left:0;min-height:40px;border:2px solid var(--bg);background:transparent;color:var(--bg);border-radius:999px;padding:0 14px;font-weight:800;font-size:15px;cursor:pointer}
+.toastundo{flex:none;white-space:nowrap;margin-left:0;min-height:44px;border:2px solid var(--bg);background:transparent;color:var(--bg);border-radius:999px;padding:0 14px;font-weight:800;font-size:15px;cursor:pointer}
 /* 看地圖 */
 .mapbtn{display:block;width:100%;min-height:52px;margin:8px 0 4px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;font-weight:800;font-size:18px;padding:6px 12px}
 .cmdrow{display:flex;gap:8px;align-items:stretch}
@@ -335,9 +344,9 @@ dialog.mp::backdrop{background:rgba(0,0,0,.55)}
 .mob-n{padding:2px 10px;font-size:15px;color:var(--muted);line-height:1.7}
 .mob-none{margin:4px 0;font-weight:700;color:var(--muted)}
 .mob-note{font-size:13px;color:var(--muted);line-height:1.5}
-.mobn{display:inline-block;min-height:36px;padding:0 10px;margin:2px;border:2px dashed currentColor;border-radius:8px;background:transparent;color:inherit;font-weight:800;font-size:inherit;line-height:1.5}
+.mobn{display:inline-block;min-height:44px;padding:0 10px;margin:2px;border:2px dashed currentColor;border-radius:8px;background:transparent;color:inherit;font-weight:800;font-size:inherit;line-height:1.5}
 .mobn[aria-expanded="true"]{border-style:solid;background:var(--surface)}
-.mobmore{min-height:36px;border:0;background:transparent;padding:0 6px;color:inherit;text-decoration:underline;font-size:inherit}
+.mobmore{min-height:44px;border:0;background:transparent;padding:0 6px;color:inherit;text-decoration:underline;font-size:inherit}
 .tag.mine{background:var(--chain-soft);color:var(--chain);border-color:var(--chain)}
 .mobpick{margin:6px 0;padding:10px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;font-size:16px}
 .mobpick-btns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
@@ -347,7 +356,7 @@ dialog.mp::backdrop{background:rgba(0,0,0,.55)}
 /* 重置：頁首一行倒數＋按鈕；彈窗列四種 */
 .reset-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:2px}
 .reset-row .day{min-width:0;overflow-wrap:anywhere}
-.reset-row .tbtn{font-weight:800;border-color:var(--q);color:var(--q)}
+.reset-row .tbtn{font-weight:800;border-color:var(--danger);color:var(--danger)}
 .rs-top{margin:0 0 8px;font-size:17px}
 .rs-opt{padding:10px 0;border-top:1px solid var(--line)}
 .rs-opt h3{margin:0 0 2px;font-size:18px}
@@ -416,6 +425,9 @@ dialog.mp::backdrop{background:rgba(0,0,0,.55)}
 .notebtn{min-height:44px;border:2px dashed var(--line);background:transparent;border-radius:10px;padding:0 12px;font-size:16px}
 .noteinp{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;padding:8px 10px;margin-top:2px}
 .helpbtn{border-color:var(--accent);color:var(--accent);font-weight:800}
+/* 批 32-B：還沒看過說明的人，「？」鈕換成醒目底色；路線列藏著（第一次使用、第一次設定）時按鈕獨佔一列，字可以長，左右留一點空間 */
+.helpbtn.helpnew{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#helpBtn.helpwide{padding:0 12px}
 /* 時間估算與連著做 */
 .etas{display:block;margin-top:2px;font-size:15px;font-weight:700;color:var(--muted)}
 .lastact{margin:2px 0 4px;font-size:15px;font-weight:700;color:var(--muted)}
@@ -574,7 +586,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
 @media (min-width:600px){.mobpick-btns{grid-template-columns:repeat(3,1fr)}.mopts{grid-template-columns:repeat(3,1fr)}.opts{grid-template-columns:repeat(4,1fr)}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.two{grid-template-columns:repeat(2,1fr)}}
 /* 批 27：分頁（每日引導／怪物查詢）。新 class 一律 mt- 開頭，不碰每日引導原有的元素 */
 .mt-tabs{display:flex;gap:6px;margin:0 0 4px}
-.mt-tab{flex:1 1 0;min-width:0;min-height:44px;padding:0 10px;border:2px solid var(--line);background:var(--surface);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink)}
+.mt-tab{flex:1 1 0;min-width:0;min-height:44px;padding:0 10px;border:2px solid var(--line-btn);background:var(--surface);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink)}
 .mt-tab[aria-pressed="true"]{border-color:var(--accent);border-width:3px;padding:0 9px;background:var(--accent-soft);font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 #monView{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
 #monView[hidden]{display:none}
@@ -590,13 +602,22 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
 .mt-ext{font-size:12px;margin-left:2px}
 .mt-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:360px){.mt-tab{font-size:15px;padding:0 6px}.mt-tab[aria-pressed="true"]{padding:0 5px}.mt-ext{margin-left:1px}}
+/* 批 31：這一步的怪（#nowMobs 是給遊戲內面板迷你模式用的，網頁自己永遠不顯示；面板殼的樣式用 :not([hidden]) 打開它） */
+.nowmobs{display:none;pointer-events:none}
+.nowmobs .nmrow{font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smob{margin:8px 0;padding:6px 10px;border-left:4px solid var(--warn);background:var(--surface2)}
+.smob-h{margin:0 0 4px;font-weight:700}
+.smob-s,.smob-l{margin:0;padding-left:18px}
+.smob-s li,.smob-l li{margin:2px 0;line-height:1.5;overflow-wrap:anywhere}
+.smob-d summary{cursor:pointer;margin:4px 0}
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px">這個網頁需要開啟 JavaScript 才能用。請在瀏覽器設定裡打開，再重新整理。</p></noscript>
 <header class="head">
   <div class="top-inner">
     <div class="head-row">
-      <span class="brand">樂園每日引導</span>
+      <h1 class="brand">樂園每日引導</h1>
       <span class="day" id="dayLabel"></span>
     </div>
     <div class="reset-row">
@@ -624,6 +645,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
       <button type="button" class="nowline" id="nowLine" data-act="tohero"></button>
       <button type="button" class="atbtn" id="atBtn" data-act="atopen" aria-haspopup="dialog" hidden>修改位置</button>
     </div>
+    <div class="nowmobs" id="nowMobs" hidden></div>
   </div>
 </div>
 
@@ -633,7 +655,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
   <div class="lvbar" id="lvBar">
     <p class="lvline"><span id="lvLine"></span> <button type="button" class="btn mini" id="lvEdit" data-act="lvedit" aria-expanded="false" aria-controls="lvBox">填等級</button></p>
     <div class="xlv" id="lvBox" hidden>
-        <p class="xlvh">填角色的 Base 等級，清單會幫你分成等級到了、還沒到（不填也看得到，這頁有的都會列出來）：</p>
+        <p class="xlvh">填角色等級，清單會幫你分成等級到了、還沒到（不填也看得到，這頁有的都會列出來）：</p>
         <div class="xlvf">
           <label class="xlvl" id="lvRl" for="lvR">流氓</label><input type="text" class="xlvi" id="lvR" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="例 101">
           <label class="xlvl" id="lvPl" for="lvP">祭司</label><input type="text" class="xlvi" id="lvP" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="例 101">
@@ -683,7 +705,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
   <details class="panel" id="reportPanel">
     <summary>回報筆記（做的時候順手看）</summary>
     <div class="panel-body">
-      <p class="small" style="margin-top:0">有看到就填一句，沒看到留空。按「複製回報」後貼回給 AI 助手。這裡的內容不會因每日重置而清掉。</p>
+      <p class="small" style="margin-top:0">有看到就填一句，沒看到留空。按「複製回報」後，可以自己存起來，或貼給幫你整理這份引導的人。這裡的內容不會因每日重置而清掉。</p>
       <div id="reportFields"></div>
       <div class="fld"><label for="rp_exp">今天各任務拿到的經驗</label><textarea id="rp_exp" placeholder="例：找小狗 175,188,803；便當 …"></textarea></div>
       <div class="fld"><label for="rp_free">自由筆記</label><textarea id="rp_free"></textarea></div>
@@ -703,6 +725,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
     <button class="btn danger" id="resetBtn" type="button">重置…（今天／設定／紀錄）</button>
     <button class="btn" id="setupShow" type="button" hidden>重新顯示第一次設定</button>
     <button class="tbtn" id="themeBtn" type="button">主題：自動</button>
+    <button class="tbtn" id="tagBtn" type="button">來源標籤：顯示</button>
   </div>
   <p class="small" id="storeWarn" hidden>這個瀏覽器擋住了儲存功能：頁面照常能用，但關掉後不會記住進度。</p>
 </main>
@@ -1483,12 +1506,12 @@ var DATA = {
 ]},
 {lv:110, say:'這段的等級官方都沒寫：研究所三樓的 Lv110 計算站與巴哈都寫、斐揚蛇林的 Lv110 計算站與巴哈都寫（二手）；同時開的副本「驚駭森靈巢穴」限 BaseLv110，那是副本，不是這些任務（官方公告）。每個任務的基礎經驗，計算站寫約 170,034,322（二手），是計算站拿玩家實測的數字除以它假設的加成倍率倒推的（二手）；計算站另寫研究所三樓交一個實測 374,075,509、斐揚蛇林交一個實測 289,058,348（都已含所有經驗加成，二手）。照玩家 2026-11-22 實測的比例推：1.75 億 ÷ 54,166,667 × 170,034,322，約 5.5 億一個（推論，沒驗過；1.75 億是官方「經驗加倍 200%」活動期間量的，活動到 2026/12/01 維護前（官方公告）；活動結束後這個推算也會跟著變）。計算站用的加成倍率（研究所三樓 ×2.2、斐揚蛇林 ×1.7）和玩家實測推出來的（約 ×3.23，也是活動期間的數字）不一樣，原因還沒查清楚（可能跟活動加倍有關，推論），所以這個推算不能當準（推論）。', groups:[
   {k:'lab3', t:'研究所三樓', say:'等級：官方沒寫；計算站與巴哈寫研究所三樓要 110 等才能進去（二手）。發任務的是研究所一樓那位「點火的痕跡」（遊戲檔），位置和怎麼進研究所寫在 Lv105 段的「研究所一樓」。從研究所二樓中間的口再走 166 格到三樓（路線模擬）。巴哈與計算站寫三樓的每日要一個一個回報：用「全部回任務」似乎會拿到一樓的經驗（疑似 BUG，二手）。巴哈寫每個交完給勇者的保管箱Ⅱ 10 個（二手）。這一層的怪血量約 218～239 萬（官方活動頁的魔物資訊圖），是沙妖的 12～13 倍（推論）；闇●神官會沉默（二手）。有一步一步的引導：勾著的話，排在研究所二樓之後。', items:[
-    {id:'lab3-1', n:'研三：闇●神射手', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●神射手安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要 Base 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●神射手 Lv141、血量 2,181,721、風屬性、吃火屬性魔法 100%（官方活動頁的魔物資訊圖）。三樓有 91 隻（遊戲檔）。資料站寫牠會箭雨、二連矢、陷阱、暈眩攻擊（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：血量是沙妖的 12 倍以上（官方魔物資訊圖；倍數是推論）。'},
-    {id:'lab3-2', n:'研三：闇●超魔導師', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●超魔導師安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要 Base 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●超魔導師 Lv141、血量 2,255,125、念屬性、吃火屬性魔法 100%、魔法防禦 333（官方活動頁的魔物資訊圖）。三樓有 67 隻（遊戲檔）。資料站寫牠會冰凍術、火球術、雷鳴術等很多種魔法（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：魔法防禦 333，隕石打牠特別吃力（推論）。'},
-    {id:'lab3-3', n:'研三：闇●神官', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●神官安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要 Base 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●神官 Lv140、血量 2,184,847、聖屬性、吃火屬性魔法 100%（官方活動頁的魔物資訊圖）。三樓有 52 隻（遊戲檔）。資料站寫牠會沉默之術、被遠程攻擊時開光之障壁（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：會沉默，祭司被沉默就不能補血（二手；推論）。'},
-    {id:'lab3-4', n:'研三：闇●騎士領主', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●騎士領主安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要 Base 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●騎士領主 Lv142、血量 2,386,352、火屬性、吃火屬性魔法 0%（官方活動頁的魔物資訊圖）：流氓的隕石打不動（推論）；玩家 2026-11-18 說過火屬性的每日「我有另外一支可以一起解」。三樓有 52 隻（遊戲檔）。資料站寫牠會對隨機目標丟長矛（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：火屬性，隕石打不動（官方魔物資訊圖；推論）。'},
-    {id:'lab3-5', n:'研三：闇●十字刺客', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●十字刺客安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要 Base 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●十字刺客 Lv140、血量 2,229,241、毒屬性、吃火屬性魔法 125%（官方活動頁的魔物資訊圖）。三樓有 52 隻（遊戲檔）。資料站寫牠會散毒粉、偽裝（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：吃火 125%，三樓比較好打的一種（官方魔物資訊圖；推論）。'},
-    {id:'lab3-6', n:'研三：闇●神工匠', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●神工匠安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要 Base 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●神工匠 Lv142、血量 2,238,722、水屬性、吃火屬性魔法 60%（官方活動頁的魔物資訊圖）。三樓有 52 隻（遊戲檔）。資料站寫牠會破壞防具（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：只吃火 60%，隕石打牠比較吃力（推論）；會破壞防具（二手）。'}
+    {id:'lab3-1', n:'研三：闇●神射手', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●神射手安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要角色等級 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●神射手 Lv141、血量 2,181,721、風屬性、吃火屬性魔法 100%（官方活動頁的魔物資訊圖）。三樓有 91 隻（遊戲檔）。資料站寫牠會箭雨、二連矢、陷阱、暈眩攻擊（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：血量是沙妖的 12 倍以上（官方魔物資訊圖；倍數是推論）。'},
+    {id:'lab3-2', n:'研三：闇●超魔導師', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●超魔導師安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要角色等級 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●超魔導師 Lv141、血量 2,255,125、念屬性、吃火屬性魔法 100%、魔法防禦 333（官方活動頁的魔物資訊圖）。三樓有 67 隻（遊戲檔）。資料站寫牠會冰凍術、火球術、雷鳴術等很多種魔法（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：魔法防禦 333，隕石打牠特別吃力（推論）。'},
+    {id:'lab3-3', n:'研三：闇●神官', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●神官安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要角色等級 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●神官 Lv140、血量 2,184,847、聖屬性、吃火屬性魔法 100%（官方活動頁的魔物資訊圖）。三樓有 52 隻（遊戲檔）。資料站寫牠會沉默之術、被遠程攻擊時開光之障壁（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：會沉默，祭司被沉默就不能補血（二手；推論）。'},
+    {id:'lab3-4', n:'研三：闇●騎士領主', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●騎士領主安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要角色等級 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●騎士領主 Lv142、血量 2,386,352、火屬性、吃火屬性魔法 0%（官方活動頁的魔物資訊圖）：流氓的隕石打不動（推論）；玩家 2026-11-18 說過火屬性的每日「我有另外一支可以一起解」。三樓有 52 隻（遊戲檔）。資料站寫牠會對隨機目標丟長矛（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：火屬性，隕石打不動（官方魔物資訊圖；推論）。'},
+    {id:'lab3-5', n:'研三：闇●十字刺客', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●十字刺客安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要角色等級 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●十字刺客 Lv140、血量 2,229,241、毒屬性、吃火屬性魔法 125%（官方活動頁的魔物資訊圖）。三樓有 52 隻（遊戲檔）。資料站寫牠會散毒粉、偽裝（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：吃火 125%，三樓比較好打的一種（官方魔物資訊圖；推論）。'},
+    {id:'lab3-6', n:'研三：闇●神工匠', opt:'rs3', lvt:'Lv110（計算站與巴哈都寫「研三要 110 等才能進去」，二手）；官方沒寫。', ty:'kill', at:'點火的痕跡：里希塔樂 lighthalzen 328,202 `/navi lighthalzen 328/202`（遊戲檔的 NPC 表；任務文字叫「燃燒的痕跡」）。座標三份資料不一樣，見「研究所一樓」那一區最上面（遊戲檔；二手）。', do:'讓闇●神工匠安息，10 名（遊戲檔）；怪在研究所三樓 lhz_dun03（遊戲檔）。', pre:'計算站寫要先解「研究所進出卡片」的潛入任務，而且要角色等級 110（二手）；遊戲檔看不到前置（不知道）。', warn:'闇●神工匠 Lv142、血量 2,238,722、水屬性、吃火屬性魔法 60%（官方活動頁的魔物資訊圖）。三樓有 52 隻（遊戲檔）。資料站寫牠會破壞防具（二手）。', how:'有一步一步的引導：勾著的話，排在研究所二樓之後——跟一樓那六個同一位 NPC 一起接、從二樓中間走 166 格到三樓打、回點火的痕跡一個一個回報；和一樓、二樓都做時，比只做到二樓多走約 338 格（路線模擬，不含找怪的路）。', rec:'做或不做都由你決定：只吃火 60%，隕石打牠比較吃力（推論）；會破壞防具（二手）。'}
   ]},
   {k:'fw', t:'斐揚蛇林', say:'等級：官方公告只寫 11/17 開放巨神蟒之森與斐揚蛇林這兩張圖，沒寫任務和等級（官方公告）；Lv110 是計算站與巴哈寫的（二手）。怎麼去：朱諾機場有往依斯魯得的航班，依斯魯得的卡普拉可以到斐揚；從斐揚城南邊出去，穿過斐揚森林兩張圖就到斐揚蛇林（遊戲檔的連線表）。票價查不到。要先做一次「去找警衛兵」：伊甸園裡的斐揚大使揚民（moc_para01 51,31）請你去找警衛兵金成（遊戲檔）。這張圖的怪官方沒有魔物資訊圖，資料站也沒有台服的資料：血量、會不會主動、技能都查不到。', items:[
     {id:'fw-1', n:'警衛兵的請求－擊殺驚駭森靈', opt:'fwg', lvt:'Lv110（計算站與巴哈寫的，二手）；官方沒寫。', ty:'kill', at:'警衛兵金成：斐揚蛇林 pay_fild11 53,311（任務文字與 NPC 表，遊戲檔）。從斐揚城南邊出去、穿過斐揚森林兩張圖走過去，約 908 格（路線模擬）。', do:'擊殺在斐揚巨神蟒之森出沒的驚駭森靈 20 隻（遊戲檔）。遊戲檔的獎勵欄寫次元販賣機手冊 1 本（遊戲檔）。', pre:'要先做一次「去找警衛兵」（遊戲檔）。', warn:'驚駭森靈 Lv113，斐揚蛇林有 100 隻（遊戲檔）；毒屬性（遊戲檔解碼），吃火屬性魔法 150%（二手）。血量、會不會主動、技能：官方與資料站都查不到。', how:'有一步一步的引導（勾著的話會排進「斐揚」那一段，在朱諾段之後、收工之前）：從依斯魯得的卡普拉到斐揚，走到金成接三個，在斐揚蛇林打完回金成回報；只做這三個約走 908 格，和伊姆基的兩個一起做約 1,613 格（路線模擬，從斐揚的卡普拉算起；朱諾到斐揚那段和找怪的路沒算）。', rec:'做或不做都由你決定：三種怪的血量、會不會主動打人都查不到（官方沒有這一區的魔物資訊圖）；三種都是毒屬性（遊戲檔解碼），隕石有效（推論）。要先搭飛空艇到依斯魯得、再用卡普拉到斐揚，票價查不到。'},
@@ -2350,13 +2373,13 @@ var DATA = {
     '「伊甸園徽章」：背包裡的道具，用了會傳到伊甸園，再從伊甸園 1 樓門口走出去（二手）。',
     '「蝴蝶翅膀」：用了會回到儲存點。被怪追的時候救命用。',
     '「記一句」：大卡上的小鈕。看到什麼想記下來，就寫一句，會自動放進「複製回報」裡。',
-    '「這步約幾分」：走路用格數算（程式實算），講話、打怪是估計值，這叫「估計時間範圍」。打怪、找路、還不知道的任務，沒辦法保證時間不會超過上限。你做過之後，卡片會多顯示「你上次約幾分」；同一步有 3 次以上的紀錄，才改用「你的最短～最長」並標「依你的 N 次紀錄」。補勾（幾秒就按完）不會記；中途休息請按「暫停」；忘了按，可以在下一步按「不採用這次耗時」。',
+    '「這步約幾分」：走路用格數算（程式實算），講話、打怪是估計值，這叫「估計時間範圍」。打怪、找路、還不知道的任務，沒辦法保證時間不會超過上限。你做過之後，卡片會多顯示「你上次約幾分」；同一步有 3 次以上的紀錄，才改用「你的最短～最長」並標「依你的 N 次紀錄」。補勾（幾秒就按完）不會記；中途休息請按「暫停」；忘了按，可以在下一步按「不採用這次耗時」。「開始計時」沒按也能照常做，只是這一步不記實際時間。',
     '「完成／今天不做／未做」：完成＝可往下、算任務；今天不做＝可往下、不算任務（沒材料、沒接到時按「今天不做」）；未做＝停在這步。只有一支做完時，按「兩支不同？分開記」。跳過「接任務」的步驟，後面靠它的步驟會一起跳過。',
     '地圖下面的紅色警告「小心，會主動打你」：那些怪（資料站說）會主動衝過來打人，走到那張圖要小心。「不確定」是資料站沒寫或查不到；「資料站沒標主動（本服待確認）」是資料站沒把牠標成主動，不代表一定不會打你。資料站是二手的，樂園可能不一樣：被打了，或看到怪沒打你，就按怪物名字，選「會主動打我」或「不會主動打我」。你標的會蓋過資料站，所有地圖一起生效，隔天還在。',
     '「重置」：每天凌晨 4 點後，網頁會先問你今天從哪裡開始，你按了才會收起舊的一天；收起後可以按「復原舊的一天」放回來；按了「知道了」之後，重置視窗裡也有「復原舊的一天」。最上面的「重置」鈕可以手動重置，有五種，每種都要按兩次才會做，視窗裡寫了會清掉什麼、不會清什麼。',
     '「連著做」：卡片標題旁的小標籤（例「連著做 ②」）一樣的幾步，路上順路，一次做完最省事。「全部步驟」每段開頭有各組清單。',
-    '標籤的意思：遊戲檔＝從遊戲檔案讀的，可信；實測＝你自己做過；二手＝玩家網站的說法；推論＝還沒證實；❓＝還不知道，做到時請順手看一下。步驟旁的小標籤：需要戰鬥＝這一步要打怪；路上可能被攻擊＝路上經過的地圖有會主動打人的怪；需要材料＝這一步要先帶東西；做法還沒確認＝這一步怎麼做還沒弄清楚。',
-    '『助手』是誰：幫你做這份引導的 AI 助手。按『複製回報』把記下的東西貼給它。'
+    '標籤的意思：遊戲檔＝從遊戲檔案讀的，可信；實測＝你自己做過；二手＝玩家網站的說法；推論＝還沒證實；❓＝還不知道，做到時請順手看一下。步驟旁的小標籤：需要戰鬥＝這一步要打怪；路上可能被攻擊＝路上經過的地圖有會主動打人的怪；需要材料＝這一步要先帶東西；做法還沒確認＝這一步怎麼做還沒弄清楚。嫌標籤多，可以到網頁最下面按『來源標籤』收起來。',
+    '『助手』是誰：做這份引導的人，和幫他整理資料的 AI 助手。頁面上寫『告訴助手』的地方，是請你把在遊戲裡看到的事回報回來，讓引導越來越準。你是從朋友那裡拿到這個網頁的話，可以跟那位朋友說；不回報也沒關係，不影響做每日。'
   ],
   tour: [
     {t:'這頁怎麼用', x:'照最上面那張大卡做，做完按大卡上說出那個動作的按鈕，會自動換下一步。網頁不會即時追蹤位置，是照你按的按鈕記的。'},
@@ -2491,6 +2514,10 @@ var MAPDATA = {"v":1,"maps":{"aldebaran":{"w":280,"h":280,"bits":"lwIBlwIBlwIBlw
 // ==QUESTTEXT-START==
 var QUESTTEXT = {"bento":[{"m":"ein_fild09","mz":"艾音布羅克原野 09","n":"傑利","q":22791,"v":"jerry","who":"在南邊工廠工作的","x":282,"y":234},{"m":"ein_fild05","mz":"艾音布羅克原野 05","n":"皮蒂","q":22788,"v":"pete","who":"在北邊發電廠工作的","x":180,"y":217},{"m":"ein_fild06","mz":"艾音布羅克原野 06","n":"波波","q":22789,"v":"bobo","who":"在東北邊發電廠工作的丈夫","x":193,"y":150},{"m":"ein_fild07","mz":"艾音布羅克原野 07","n":"特龍","q":22790,"v":"telon","who":"德萊伊伯母的兒子","x":220,"y":85}],"quests":{"16220":{"d":["夏碧特（艾音貝赫 97,167）想要報答幫忙救了妻子的冒險家。收集巨大傑勒比結晶20個和煤礦5個、朱畢雷20個後再回去吧。"],"k":"daily","r":[],"s":"收集礦物","t":"Save My Wife"},"16221":{"d":["該任務為每日任務，等候時間過後可重新領取並執行任務。可透過艾音貝赫的夏碧特（艾音貝赫 97,167）領取任務。"],"k":"daily","r":[],"s":"04點重置","t":"Save Your Life"},"17057":{"d":["想要整修住宅的話，需要有15個瑪哪樹枝。急歸急，也不是什麼木材都能用，只好拜託你了。 - 玫西多雷（毀葛屋內 289,249）"],"k":"daily","r":[],"s":"瑪哪樹枝15","t":"整修住宅"},"17058":{"d":["今天請好好休息，等凌晨過後再來找我吧，謝謝。 - 玫西多雷（毀葛屋內 289,249）"],"k":"wait","r":[],"s":"04點重置","t":"等候：整修住宅"},"17069":{"d":["請幫我到毀葛鄰近原野採夢克絲香菇（毀葛原野 06 168,356）回來。去的時候一定要帶著花才行。"],"k":"daily","r":[],"s":"採集夢克絲香菇","t":"探索新食材"},"17070":{"d":["請幫我到毀葛鄰近原野採夢克絲香菇（毀葛原野 06 194,341）回來。去的時候一定要帶著花才行。"],"k":"daily","r":[],"s":"採集夢克絲香菇","t":"探索新食材"},"17071":{"d":["請幫我到毀葛鄰近原野採夢克絲香菇（毀葛原野 06 198,339）回來。去的時候一定要帶著花才行。"],"k":"daily","r":[],"s":"採集夢克絲香菇","t":"探索新食材"},"17072":{"d":["請幫我到毀葛鄰近原野採夢克絲香菇（毀葛原野 06 158,326）回來。去的時候一定要帶著花才行。"],"k":"daily","r":[],"s":"採集夢克絲香菇","t":"探索新食材"},"17073":{"d":["請幫我到毀葛鄰近原野採夢克絲香菇（毀葛原野 06 121,293）回來。去的時候一定要帶著花才行。"],"k":"daily","r":[],"s":"採集夢克絲香菇","t":"探索新食材"},"17074":{"d":["村子外有夢克絲昆蟲的棲息地（毀葛原野 06 164,224），請去幫我採夢克絲卵殼回來。務必小心提防夢克絲昆蟲。"],"k":"daily","r":[],"s":"採集夢克絲卵殼","t":"探索新食材"},"17075":{"d":["村子外有夢克絲昆蟲的棲息地（毀葛原野 06 147,111），請去幫我採夢克絲卵殼回來。務必小心提防夢克絲昆蟲。"],"k":"daily","r":[],"s":"採集夢克絲卵殼","t":"探索新食材"},"17076":{"d":["村子外有夢克絲昆蟲的棲息地（毀葛原野 06 235,243），請去幫我採夢克絲卵殼回來。務必小心提防夢克絲昆蟲。"],"k":"daily","r":[],"s":"採集夢克絲卵殼","t":"探索新食材"},"17077":{"d":["已取得所有委託的東西，拿回去給西伊岱（毀葛 83,97）吧。"],"k":"daily","r":[],"s":"去找西伊岱","t":"完成西伊岱的委託"},"17078":{"d":["今天請充分休息，凌晨過後再來找我吧。西伊岱（毀葛 83,97）"],"k":"wait","r":[],"s":"04點重置","t":"等候：新食材"},"17079":{"d":["請去幫我聽聽毀葛的知名美食家玫宛（毀葛 87,139）有什麼評價。"],"k":"daily","r":[],"s":"去找玫宛","t":"向完美的口味前進"},"17080":{"d":["這個搭配蘋果當餐後甜點一定很適合。請幫忙準備5顆蘋果，另外還需要一把短劍用來削皮。 - 玫宛（毀葛 87,139）"],"k":"daily","r":[],"s":"蘋果1、短劍1","t":"餐後吃蘋果"},"17081":{"d":["請去找拉尤麻（毀葛 84,125）。他是最了解我的朋友，一定可以冷靜地做出判斷。"],"k":"daily","r":[],"s":"去找拉尤麻","t":"向完美的口味前進"},"17082":{"d":["請幫我到我們家倉庫（毀葛屋內 40,381）捕捉小盜蟲。3隻左右就好。- 拉尤麻（毀葛 84,125）"],"k":"daily","r":[],"s":"前往拉尤麻的家","t":"撲殺那東西！"},"17083":{"d":["請去見非高級料理不吃的艾樂詹（毀葛 102,161）。雖然那個人有點難搞，但對於追求高級口味的我來說不能沒有他。"],"k":"daily","r":[],"s":"去找艾樂詹","t":"向完美的口味前進"},"17084":{"d":["如果不用10個綠色藥草裝飾，再美味花俏的料理我都不吃。- 艾樂詹（毀葛 102,161）"],"k":"daily","r":[],"s":"綠色藥草10","t":"眼睛也要吃飯"},"17085":{"d":["見過美味評鑑團，聽完了他們對串烤料理的評語。回去告訴西雷托（毀葛屋內 15,372）吧。"],"k":"daily","r":[],"s":"去找西雷托","t":"我的分數是"},"17086":{"d":["請等到凌晨過後，我完成更完美的串烤料理時再來吧。 - 西雷托（毀葛屋內 15,372）"],"k":"wait","r":[],"s":"04點重置","t":"等候：向完美的口味前進"},"17087":{"d":["雞蛋，沒有雞蛋。請幫我去錫麗卡（毀葛原野 06 209,217）家跟他要一點雞蛋。別忘了還要5個鉗子。"],"k":"daily","r":[],"s":"去找錫麗卡吧","t":"毀葛之味"},"17088":{"d":["可以幫忙拿點東西給我們家咕咕吃嗎？3份穀物就好。 - 錫麗卡（毀葛原野 06 209,217）"],"k":"daily","r":[],"s":"穀物3","t":"毀葛之味"},"17089":{"d":["起司，沒有起司。請幫我去柯蘿娜（毀葛 61,103）家跟他要一點起司。別忘了還要5個鉗子。"],"k":"daily","r":[],"s":"去找柯蘿娜","t":"毀葛之味"},"17090":{"d":["我也想在起司裡加些什麼東西，在我去拿起司時，請幫我帶1個檸檬和3個葡萄過來。 - 柯蘿娜（毀葛 61,103）"],"k":"daily","r":[],"s":"檸檬1、葡萄3","t":"毀葛之味"},"17091":{"d":["已交付毀葛之味。帶著鉗子5個回去向傑特（毀葛屋內 246,300）報告吧。"],"k":"daily","r":[],"s":"去找傑特","t":"正在配送毀葛之味"},"17092":{"d":["我正在你帶來的鉗子做各種嘗試，請凌晨過後再來找我吧。 - 傑特（毀葛屋內 246,300）"],"k":"wait","r":[],"s":"04點重置","t":"等候：毀葛之味"},"21276":{"d":["在艾爾帕蘭遇見的阿姨委託你把便當送去給她在國界檢查站工作的兒子。國界檢查站（朱諾原野（國界檢查站） 196,154）位於艾爾帕蘭北邊。"],"k":"daily","r":[],"s":"和檢查站警備兵對話","t":"媽媽手便當"},"21277":{"d":["國界檢查站的站長蔡迦莉（朱諾原野（國界檢查站） 193,158）說人手有限，甚至還要處理通行者的申訴，工作實在非常辛苦。委託內容是協助解決申訴的問題。消滅檢查站附近原野的怪物吧。"],"k":"daily","r":[],"s":"消滅邪惡向日葵、螳螂","t":"國界檢查站的工作"},"21278":{"d":["該任務為每日任務，等候時間過後可重新領取並執行任務。可透過國界檢查站的蔡迦莉（朱諾原野（國界檢查站） 193,158）領取任務。"],"k":"wait","r":[],"s":"04點重置","t":"國界檢查站的工作-等候"},"21300":{"d":["該任務為每日任務，等候時間過後可重新領取並執行任務。可透過艾爾帕蘭的中年女性（艾爾帕蘭 114,180）領取任務。"],"k":"wait","r":[],"s":"04點重置","t":"媽媽手便當-等候"},"22397":{"d":["你是冒險家對吧？那麼你願意賭上冒險家的名聲，幫忙捕捉沙妖30隻嗎？ - 爾弗雷多（朱諾原野 02 146,186）"],"k":"","r":[["新手專用蒼蠅翅膀",20]],"s":"沙妖30隻","t":"朱諾：將此詩獻給冒險家"},"22398":{"d":["時間還早…現在是我的睡覺時間。人要睡飽才行…請凌晨過後再來…爾弗雷多（朱諾原野 02 146,186）"],"k":"wait","r":[],"s":"等候時間","t":"等候：現在是睡覺時間"},"22399":{"d":["你今天也會幫忙捕殺沙妖30隻吧？你上次願意幫忙，我真的很開心。- 爾弗雷多（朱諾原野 02 146,186）"],"k":"","r":[],"s":"沙妖30隻","t":"朱諾：將此詩獻給冒險家"},"22400":{"d":["請幫忙去鳥人哈比的巢穴（朱諾原野 04 36,204）回收遺失物。必須插上噬人樹花1個和哈比的羽毛3個然後大力搖晃以擾亂鳥人哈比。"],"k":"","r":[],"s":"前往鳥人哈比的巢穴","t":"朱諾：尋找遺失的東西"},"22401":{"d":["請幫忙去鳥人哈比的巢穴（朱諾原野 04 339,120）回收遺失物。必須插上噬人樹花1個和哈比的羽毛3個然後大力搖晃以擾亂鳥人哈比。"],"k":"","r":[],"s":"前往鳥人哈比的巢穴","t":"朱諾：尋找遺失的東西"},"22402":{"d":["請幫忙去鳥人哈比的巢穴（朱諾原野 04 157,79）回收遺失物。必須插上噬人樹花1個和哈比的羽毛3個然後大力搖晃以擾亂鳥人哈比。"],"k":"","r":[],"s":"前往鳥人哈比的巢穴","t":"朱諾：尋找遺失的東西"},"22403":{"d":["請幫忙去鳥人哈比的巢穴（朱諾原野 04 270,150）回收遺失物。必須插上噬人樹花1個和哈比的羽毛3個然後大力搖晃以擾亂鳥人哈比。"],"k":"","r":[],"s":"前往鳥人哈比的巢穴","t":"朱諾：尋找遺失的東西"},"22404":{"d":["請幫忙去鳥人哈比的巢穴（朱諾原野 04 329,35）回收遺失物。必須插上噬人樹花1個和哈比的羽毛3個然後大力搖晃以擾亂鳥人哈比。"],"k":"","r":[],"s":"前往鳥人哈比的巢穴","t":"朱諾：尋找遺失的東西"},"22405":{"d":["已收回所以的遺失物。回去找艾蜜莉（朱諾原野 04 257,210）吧。"],"k":"","r":[["[任務]頂級料理套餐",1],["飛空艇免費搭乘券",5]],"s":"去找艾蜜莉","t":"朱諾：尋找遺失的東西"},"22406":{"d":["這個地方的工作比想像中來得更耗體力。請好好休息，凌晨過後再來找我。艾蜜莉（朱諾原野 04 257,210）"],"k":"wait","r":[],"s":"等候時間","t":"等候：被風吹跑的體力"},"22407":{"d":["已收回所以的遺失物。回去找艾蜜莉（朱諾原野 04 257,210）吧。"],"k":"","r":[],"s":"去找艾蜜莉","t":"朱諾：尋找遺失的東西"},"22411":{"d":["可以幫忙找黃玉碎片給我嗎？1個就好。你的貢獻將為我們帶來勝利。弗雷里（朱諾原野 09 308,80）"],"k":"","r":[],"s":"黃玉碎片1個","t":"朱諾：遭到利用的訓練"},"22412":{"d":["還有一個工作要請你幫忙。請去那邊的陣營（朱諾原野 09 99,241）探查一下陣地搭建到什麼程度了。"],"k":"","r":[],"s":"窺探敵營","t":"朱諾：遭到利用的訓練"},"22413":{"d":["拿柳橙3顆來給我的話，我可以裝作沒看見。記得要再來這裡（朱諾原野 09 99,241），而不是那邊。聽懂沒？"],"k":"","r":[],"s":"柳橙3個","t":"朱諾：遭到利用的訓練"},"22414":{"d":["可以幫忙帶5個砂團給弗雷里（朱諾原野 09 308,80）嗎？他應該很需要這個東西。"],"k":"","r":[["新手專用蒼蠅翅膀",20]],"s":"砂團5個","t":"朱諾：遭到利用的訓練"},"22415":{"d":["現在正在夯實地基，靠近的話很危險。請凌晨過後再來。弗雷里（朱諾原野 09 308,80）"],"k":"wait","r":[],"s":"等候時間","t":"等候：現在正在搭建陣地"},"22416":{"d":["請帶3顆橘子去給機動團（朱諾原野 09 99,241），這樣應該可以拖延他們的工作進度。"],"k":"","r":[],"s":"柳橙3個","t":"朱諾：遭到利用的訓練"},"22417":{"d":["去找弗雷里（朱諾原野 09 308,80）的路上順便帶砂團10個和黃晶沙3個過去吧。這個比例很不錯。"],"k":"","r":[],"s":"尋求沙子","t":"朱諾：遭到利用的訓練"},"22784":{"d":["收到了維修技師索寶米（艾音布羅克原野 03 138,245）的委託。要捕捉周遭的的礦工魔，並取得老舊的鐵板2個和鋼鐵2個給。"],"k":"","r":[],"s":"","t":"緊急修理"},"22785":{"d":["在偶然遇見的索寶米的介紹下，認識了採礦村落艾音貝赫的德萊伊伯母（艾音貝赫 139,125）。去見德萊伊伯母吧。"],"k":"","r":[],"s":"","t":"德萊伊伯母(1)"},"22786":{"d":["決定幫德萊伊伯母（艾音貝赫 139,125）跑腿。等阿姨準備好吧。"],"k":"","r":[],"s":"","t":"德萊伊伯母(2)"},"22787":{"d":["平安無事地將德萊伊伯母（艾音貝赫 139,125）委託的便當送到了。明天也等可以配送的時間再去找德萊伊伯母吧。"],"k":"wait","r":[],"s":"04點重置","t":"[等候]送便當"},"22788":{"d":["跑腿內容是把便當送去給在北邊發電廠工作的皮蒂（艾音布羅克原野 05 180,217）。送完便當後好像不用回去報告。"],"k":"daily","r":[],"s":"","t":"送便當"},"22789":{"d":["跑腿內容是把便當送去給在東北邊發電廠工作的丈夫波波（艾音布羅克原野 06 193,150）。送完便當後好像不用回去報告。"],"k":"daily","r":[],"s":"","t":"送便當"},"22790":{"d":["跑腿內容是把便當送去給德萊伊伯母的兒子特龍（艾音布羅克原野 07 220,85）。送完便當後好像不用回去報告。"],"k":"daily","r":[],"s":"","t":"送便當"},"22791":{"d":["跑腿內容是把便當送去給在南邊工廠工作的傑利（艾音布羅克原野 09 282,234）。送完便當後好像不用回去報告。"],"k":"daily","r":[],"s":"","t":"送便當"},"22792":{"d":["維修師 湯姆（艾音布羅克原野 08 172,358）為了下班，好像希望你明天也可以幫忙。"],"k":"wait","r":[],"s":"04點重置","t":"[等候]檢查設備"},"22794":{"d":["維修師 湯姆（艾音布羅克原野 08 172,358）好像是要你從1號開關開始依序關掉五個開關。"],"k":"daily","r":[],"s":"","t":"裝置檢查"},"22795":{"d":["維修師 湯姆（艾音布羅克原野 08 172,358）好像是要你從6號開關開始依序關掉五個開關。"],"k":"daily","r":[],"s":"","t":"裝置檢查"},"22796":{"d":["關掉了1號開關。"],"k":"","r":[],"s":"","t":"檢查1號裝置"},"22797":{"d":["關掉了2號開關。"],"k":"","r":[],"s":"","t":"檢查2號裝置"},"22798":{"d":["關掉了3號開關。"],"k":"","r":[],"s":"","t":"檢查3號裝置"},"22799":{"d":["關掉了4號開關。"],"k":"","r":[],"s":"","t":"檢查4號裝置"},"22800":{"d":["關掉了5號開關。"],"k":"","r":[],"s":"","t":"檢查5號裝置"},"22801":{"d":["關掉了6號開關。"],"k":"","r":[],"s":"","t":"檢查6號裝置"},"22802":{"d":["瑟庫女士（艾音布羅克原野 04 180,35）好像又希望你能在小鐵消失的時候幫忙。"],"k":"wait","r":[],"s":"04點重置","t":"[等候]逃家小狗"},"22804":{"d":["正在找瑟庫女士（艾音布羅克原野 04 180,35）的小狗小鐵。"],"k":"daily","r":[],"s":"","t":"逃家小狗"},"22805":{"d":["找到瑟庫女士（艾音布羅克原野 04 180,35）的小狗小鐵了。帶去給瑟庫女士吧。"],"k":"daily","r":[],"s":"","t":"逃家小狗"}},"steps":{"1-1":{"p":[22796,22797,22798,22799,22800,22801],"q":[22794,22795,22792]},"1-2":{"q":[22804,22802]},"1-3":{"c":[22804,22805],"q":[22804,22805]},"1-4":{"q":[22805,22802]},"1-6":{"q":[16220,16221]},"1-7":{"c":[22788,22789,22790,22791],"q":[22785,22786,22787,22788,22789,22790,22791]},"1-8a":{"q":[22791]},"1-8b":{"c":[22791],"q":[22791,22787]},"2-1":{"c":[17087,17089],"q":[17087,17089,17091,17092]},"2-10a":{"q":[17087,17088]},"2-11":{"q":[17077,17091,17085,17078,17092,17086]},"2-2":{"c":[17079,17081,17083],"q":[17079,17081,17083,17085,17086]},"2-3":{"q":[17057,17058]},"2-4":{"q":[17077,17078]},"2-5a":{"q":[17089,17090]},"2-6a":{"c":[17074,17075,17076],"q":[17074,17075,17076]},"2-7a":{"q":[17079,17080]},"2-7b":{"q":[17083,17084]},"2-7c":{"q":[17081,17082]},"2-9a":{"c":[17069],"q":[17069,17070,17071,17072,17073]},"3-1":{"q":[22411,22417,22415]},"3-10":{"q":[22406]},"3-11":{"q":[22400,22401,22402,22403,22404]},"3-12":{"q":[22405,22407,22406]},"3-2":{"q":[22412,22413,22416]},"3-3":{"q":[22414,22417,22415]},"3-4":{"q":[21277,21278]},"3-5":{"c":[21276],"q":[21276,21300]},"3-6":{"q":[21276]},"3-7":{"q":[21277]},"3-8":{"q":[22397,22399,22398]},"3-9":{"q":[22397,22399]},"u3":{"q":[22784]}},"v":1};
 // ==QUESTTEXT-END==
+// 這一步的怪（批 31）：由 路徑模擬\build_stepmob.py 從 monsters.html 與 路徑模擬\step_mobs.json 產生，寫在下面兩行標記之間，請勿手改
+// ==STEPMOB-START==
+var STEPMOB = {"v":1,"src":{"mon":"a85dc548b47d","fetched":"2026-11-30"},"eles":["無","水","地","火","風","毒","聖","暗","念","不死"],"races":["無形","不死","動物","植物","昆蟲","魚貝","惡魔","人型","天使","龍族","玩家型"],"sizes":["小型","中型","大型"],"maps":{"ein_fild04":"艾音布羅克 原野","ein_fild05":"艾音布羅克 原野","ein_fild03":"艾音布羅克 原野","ein_dun01":"艾音貝赫礦山1樓","ein_dun02":"艾音貝赫礦山2樓","ein_dun03":"艾音貝赫礦山3樓","abyss_01":"深淵湖水地下洞穴1樓","abyss_02":"深淵湖水地下洞穴2樓","abyss_03":"深淵湖水地下洞穴3樓","odin_tem01":"奧丁神殿西區","odin_tem02":"奧丁神殿南區","lhz_fild01":"里希塔樂鎮 原野","lhz_fild02":"里希塔樂鎮 原野","lhz_fild03":"死神的峽谷","lhz_dun01":"生體試驗研究所地下1樓","lhz_dun02":"生體試驗研究所地下2樓","lhz_dun03":"生體試驗研究所地下3樓","yuno_fild01":"國界檢查站","yuno_fild02":"啟 海伊洛 別墅","yuno_fild03":"爾邁斯 瀑雷德","yuno_fild08":"朱諾 啟 海伊洛學院","yuno_fild11":"朱諾原野","yuno_fild09":"警備隊營地","mag_dun02":"諾哥羅德2樓","ein_fild06":"艾音布羅克 原野","ein_fild08":"艾音布羅克 原野","pay_fild11":"斐揚蛇林","pay_fild05":"巨神蟒之森"},"mobs":{"1621":{"n":"毒液魔","lv":113,"ele":5,"elv":1,"ra":0,"sz":1,"et":[100,150,150,150,150,0,75,75,75,75],"hp":null,"hs":null},"1620":{"n":"廢氣魔","lv":113,"ele":8,"elv":3,"ra":0,"sz":1,"et":[50,100,100,100,100,50,100,100,175,150],"hp":null,"hs":null},"1622":{"n":"玩偶熊","lv":118,"ele":0,"elv":3,"ra":0,"sz":0,"et":[100,100,100,100,100,100,100,100,50,100],"hp":null,"hs":null},"1616":{"n":"礦工魔","lv":117,"ele":2,"elv":2,"ra":1,"sz":2,"et":[100,100,0,175,80,150,100,100,100,100],"hp":null,"hs":null},"1617":{"n":"廢鐵暖爐","lv":128,"ele":0,"elv":1,"ra":0,"sz":2,"et":[100,100,100,100,100,100,100,100,90,100],"hp":null,"hs":null},"1614":{"n":"礦石魔","lv":134,"ele":0,"elv":2,"ra":0,"sz":0,"et":[100,100,100,100,100,100,100,100,70,100],"hp":null,"hs":null},"1615":{"n":"黑曜石","lv":135,"ele":2,"elv":2,"ra":0,"sz":0,"et":[100,100,0,175,80,150,100,100,100,100],"hp":null,"hs":null},"20554":{"n":"絕命毒霧","lv":132,"ele":8,"elv":1,"ra":0,"sz":1,"et":[90,100,100,100,100,75,100,100,125,100],"hp":null,"hs":null},"20557":{"n":"奪命毒霧","lv":132,"ele":5,"elv":1,"ra":0,"sz":1,"et":[100,150,150,150,150,0,75,75,75,75],"hp":null,"hs":null},"20548":{"n":"深淵礦工魔","lv":137,"ele":0,"elv":2,"ra":1,"sz":2,"et":[100,100,100,100,100,100,100,100,70,100],"hp":null,"hs":null},"20556":{"n":"白色三葉鐵甲蟲","lv":136,"ele":2,"elv":4,"ra":4,"sz":0,"et":[100,100,0,200,60,125,100,100,100,100],"hp":null,"hs":null},"20544":{"n":"紅色礦石魔","lv":137,"ele":0,"elv":2,"ra":0,"sz":2,"et":[100,100,100,100,100,100,100,100,70,100],"hp":null,"hs":null},"20545":{"n":"紫色礦石魔","lv":137,"ele":0,"elv":2,"ra":0,"sz":2,"et":[100,100,100,100,100,100,100,100,70,100],"hp":null,"hs":null},"20546":{"n":"綠色礦石魔","lv":137,"ele":0,"elv":2,"ra":0,"sz":2,"et":[100,100,100,100,100,100,100,100,70,100],"hp":null,"hs":null},"20547":{"n":"白色礦石魔","lv":137,"ele":0,"elv":2,"ra":0,"sz":2,"et":[100,100,100,100,100,100,100,100,70,100],"hp":null,"hs":null},"1051":{"n":"小盜蟲","lv":23,"ele":0,"elv":3,"ra":4,"sz":0,"et":[100,100,100,100,100,100,100,100,50,100],"hp":301,"hs":"二手"},"1714":{"n":"紅貝勒斯","lv":126,"ele":3,"elv":2,"ra":9,"sz":2,"et":[100,175,80,0,100,150,100,100,100,80],"hp":280608,"hs":"官方圖"},"1717":{"n":"綠貝勒斯","lv":126,"ele":2,"elv":2,"ra":9,"sz":2,"et":[100,100,0,175,80,150,100,100,100,100],"hp":280926,"hs":"官方圖"},"1713":{"n":"俄希托斯","lv":130,"ele":6,"elv":2,"ra":9,"sz":2,"et":[100,100,100,100,100,75,0,150,80,150],"hp":317063,"hs":"官方圖"},"1716":{"n":"灰俄希托斯","lv":130,"ele":4,"elv":2,"ra":9,"sz":2,"et":[100,80,175,100,0,150,100,100,100,100],"hp":320612,"hs":"官方圖"},"1720":{"n":"三頭龍","lv":141,"ele":7,"elv":2,"ra":9,"sz":2,"et":[100,100,100,100,100,75,150,0,80,0],"hp":1943395,"hs":"官方圖"},"1697":{"n":"藍色等離子體","lv":115,"ele":1,"elv":4,"ra":0,"sz":0,"et":[100,0,100,60,200,125,100,100,100,100],"hp":347604,"hs":"官方圖"},"1696":{"n":"紫色等離子體","lv":117,"ele":7,"elv":4,"ra":0,"sz":0,"et":[100,100,100,100,100,50,200,0,60,0],"hp":399489,"hs":"官方圖"},"1695":{"n":"綠色等離子體","lv":116,"ele":2,"elv":4,"ra":0,"sz":0,"et":[100,100,0,200,60,125,100,100,100,100],"hp":394056,"hs":"官方圖"},"1752":{"n":"皮影魔","lv":126,"ele":7,"elv":3,"ra":6,"sz":1,"et":[100,100,100,100,100,50,175,0,70,0],"hp":254450,"hs":"官方圖"},"1753":{"n":"彩色皮影魔","lv":128,"ele":7,"elv":3,"ra":6,"sz":1,"et":[100,100,100,100,100,50,175,0,70,0],"hp":260275,"hs":"官方圖"},"1162":{"n":"草精","lv":120,"ele":2,"elv":1,"ra":3,"sz":0,"et":[100,100,25,150,90,150,100,100,100,100],"hp":null,"hs":null},"1215":{"n":"灰森靈","lv":117,"ele":4,"elv":1,"ra":3,"sz":1,"et":[100,90,150,100,25,150,100,100,100,100],"hp":null,"hs":null},"1692":{"n":"微風","lv":119,"ele":4,"elv":3,"ra":0,"sz":1,"et":[100,70,200,100,0,125,100,100,100,100],"hp":273545,"hs":"官方圖"},"1652":{"n":"闇●劍士","lv":117,"ele":3,"elv":2,"ra":7,"sz":1,"et":[100,175,80,0,100,150,100,100,100,80],"hp":null,"hs":null},"1654":{"n":"闇●商人","lv":114,"ele":2,"elv":3,"ra":7,"sz":1,"et":[100,100,0,200,70,125,100,100,100,100],"hp":null,"hs":null},"1653":{"n":"闇●盜賊","lv":114,"ele":5,"elv":3,"ra":7,"sz":1,"et":[100,125,125,125,125,0,50,50,50,25],"hp":null,"hs":null},"1656":{"n":"闇●弓箭手","lv":116,"ele":4,"elv":2,"ra":7,"sz":1,"et":[100,80,175,100,0,150,100,100,100,100],"hp":null,"hs":null},"1655":{"n":"闇●服事","lv":113,"ele":6,"elv":2,"ra":7,"sz":1,"et":[100,100,100,100,100,75,0,150,80,150],"hp":null,"hs":null},"1657":{"n":"闇●魔法師","lv":119,"ele":8,"elv":2,"ra":7,"sz":1,"et":[70,100,100,100,100,75,100,100,150,125],"hp":null,"hs":null},"2421":{"n":"闇●十字軍","lv":125,"ele":3,"elv":2,"ra":7,"sz":1,"et":[100,175,80,0,100,150,100,100,100,80],"hp":null,"hs":null},"2423":{"n":"闇●鍊金術師","lv":122,"ele":2,"elv":3,"ra":7,"sz":1,"et":[100,100,0,200,70,125,100,100,100,100],"hp":null,"hs":null},"2422":{"n":"闇●流氓","lv":126,"ele":5,"elv":3,"ra":7,"sz":1,"et":[100,125,125,125,125,0,50,50,50,25],"hp":null,"hs":null},"2424":{"n":"闇●吟遊詩人","lv":121,"ele":4,"elv":2,"ra":7,"sz":1,"et":[100,80,175,100,0,150,100,100,100,100],"hp":null,"hs":null},"2427":{"n":"闇●武道家","lv":124,"ele":6,"elv":2,"ra":7,"sz":1,"et":[100,100,100,100,100,75,0,150,80,150],"hp":null,"hs":null},"2426":{"n":"闇●賢者","lv":127,"ele":8,"elv":2,"ra":7,"sz":1,"et":[70,100,100,100,100,75,100,100,150,125],"hp":null,"hs":null},"1638":{"n":"闇●神射手","lv":141,"ele":4,"elv":3,"ra":7,"sz":1,"et":[100,70,200,100,0,125,100,100,100,100],"hp":null,"hs":null},"1639":{"n":"闇●超魔導師","lv":141,"ele":8,"elv":3,"ra":7,"sz":1,"et":[50,100,100,100,100,50,100,100,175,150],"hp":null,"hs":null},"1637":{"n":"闇●神官","lv":140,"ele":6,"elv":3,"ra":7,"sz":1,"et":[100,100,100,100,100,50,0,175,70,175],"hp":null,"hs":null},"1634":{"n":"闇●騎士領主","lv":142,"ele":3,"elv":3,"ra":6,"sz":1,"et":[100,200,70,0,100,125,100,100,100,70],"hp":null,"hs":null},"1635":{"n":"闇●十字刺客","lv":140,"ele":5,"elv":4,"ra":6,"sz":1,"et":[100,125,125,125,125,0,50,50,50,0],"hp":null,"hs":null},"1636":{"n":"闇●神工匠","lv":142,"ele":1,"elv":4,"ra":7,"sz":1,"et":[100,0,100,60,200,125,100,100,100,100],"hp":null,"hs":null},"1139":{"n":"螳螂","lv":84,"ele":2,"elv":1,"ra":4,"sz":1,"et":[100,100,25,150,90,150,100,100,100,100],"hp":12901,"hs":"二手"},"1368":{"n":"邪惡向日葵","lv":94,"ele":2,"elv":3,"ra":3,"sz":1,"et":[100,100,0,200,70,125,100,100,100,100],"hp":104110,"hs":"官方圖"},"1386":{"n":"沙妖","lv":113,"ele":2,"elv":2,"ra":0,"sz":1,"et":[100,100,0,175,80,150,100,100,100,100],"hp":178170,"hs":"官方圖"},"1376":{"n":"鳥人哈比","lv":116,"ele":4,"elv":3,"ra":6,"sz":1,"et":[100,70,200,100,0,125,100,100,100,100],"hp":180830,"hs":"官方圖"},"1372":{"n":"魔羌","lv":112,"ele":3,"elv":3,"ra":2,"sz":1,"et":[100,200,70,0,100,125,100,100,100,70],"hp":113875,"hs":"官方圖"},"1369":{"n":"七彩大嘴鳥","lv":97,"ele":3,"elv":2,"ra":2,"sz":2,"et":[100,175,80,0,100,150,100,100,100,80],"hp":97220,"hs":"官方圖"},"1379":{"n":"七彩夢魘","lv":107,"ele":7,"elv":3,"ra":6,"sz":2,"et":[100,100,100,100,100,50,175,0,70,0],"hp":456863,"hs":"官方圖"},"1384":{"n":"七彩飛龍","lv":105,"ele":3,"elv":2,"ra":9,"sz":1,"et":[100,175,80,0,100,150,100,100,100,80],"hp":258588,"hs":"官方圖"},"1385":{"n":"七彩地龍","lv":105,"ele":3,"elv":2,"ra":9,"sz":1,"et":[100,175,80,0,100,150,100,100,100,80],"hp":258588,"hs":"官方圖"},"1628":{"n":"摩爾","lv":110,"ele":2,"elv":2,"ra":2,"sz":0,"et":[100,100,0,175,80,150,100,100,100,100],"hp":null,"hs":null},"1613":{"n":"金屬波利","lv":105,"ele":0,"elv":1,"ra":0,"sz":0,"et":[100,100,100,100,100,100,100,100,90,100],"hp":null,"hs":null},"25189":{"n":"驚駭森靈","lv":113,"ele":5,"elv":1,"ra":4,"sz":2,"et":[100,150,150,150,150,0,75,75,75,75],"hp":null,"hs":null},"25190":{"n":"黑暗驚駭森靈","lv":116,"ele":5,"elv":2,"ra":4,"sz":2,"et":[100,150,150,150,150,0,75,75,75,50],"hp":null,"hs":null},"25192":{"n":"驚駭森靈幼蟲","lv":110,"ele":5,"elv":2,"ra":4,"sz":1,"et":[100,150,150,150,150,0,75,75,75,50],"hp":null,"hs":null},"25194":{"n":"前代驚駭森靈皇后","lv":139,"ele":5,"elv":4,"ra":4,"sz":2,"et":[100,125,125,125,125,0,50,50,50,0],"hp":null,"hs":null},"25195":{"n":"年老的驚駭森靈皇后","lv":139,"ele":1,"elv":1,"ra":4,"sz":2,"et":[100,25,100,90,150,150,100,100,100,100],"hp":null,"hs":null},"25196":{"n":"衰老的驚駭森靈皇后","lv":139,"ele":2,"elv":1,"ra":4,"sz":2,"et":[100,100,25,150,90,150,100,100,100,100],"hp":null,"hs":null},"25197":{"n":"患病的驚駭森靈皇后","lv":139,"ele":3,"elv":1,"ra":4,"sz":2,"et":[100,150,90,25,100,150,100,100,100,90],"hp":null,"hs":null},"25198":{"n":"高齡的驚駭森靈皇后","lv":139,"ele":4,"elv":1,"ra":4,"sz":2,"et":[100,90,150,100,25,150,100,100,100,100],"hp":null,"hs":null}},"steps":{"1-4a":{"k":"fight","mobs":[{"id":1621,"q":20,"qs":"二手","m":[["ein_fild04",100]],"best":["ein_fild04",100]},{"id":1620,"q":20,"qs":"二手","m":[["ein_fild04",37]],"best":["ein_fild05",100]},{"id":1622,"q":20,"qs":"二手","m":[["ein_fild04",24]],"best":["ein_fild03",70]}]},"1-7c":{"k":"fight","mobs":[{"id":1616,"q":20,"qs":"二手","m":[["ein_dun01",70]],"best":["ein_dun01",70]},{"id":1617,"q":15,"qs":"二手","m":[["ein_dun02",30]],"best":["ein_dun02",30]},{"id":1614,"q":15,"qs":"二手","m":[["ein_dun02",90]],"best":["ein_dun02",90]},{"id":1615,"q":null,"qs":null,"m":[["ein_dun02",40]],"best":["ein_dun02",40]}]},"1-7d":{"k":"fight","mobs":[{"id":20554,"q":20,"qs":"遊戲檔","m":[["ein_dun03",35]],"best":["ein_dun03",35]},{"id":20557,"q":20,"qs":"遊戲檔","m":[["ein_dun03",35]],"best":["ein_dun03",35]},{"id":20548,"q":20,"qs":"遊戲檔","m":[["ein_dun03",20]],"best":["ein_dun03",20]},{"id":20556,"q":null,"qs":null,"m":[["ein_dun03",22]],"best":["ein_dun03",22]},{"id":20544,"q":10,"qs":"二手","m":[["ein_dun03",40]],"best":["ein_dun03",40]},{"id":20545,"q":10,"qs":"二手","m":[["ein_dun03",40]],"best":["ein_dun03",40]},{"id":20546,"q":10,"qs":"二手","m":[["ein_dun03",40]],"best":["ein_dun03",40]},{"id":20547,"q":10,"qs":"二手","m":[["ein_dun03",40]],"best":["ein_dun03",40]}]},"2-7c":{"k":"fight","mobs":[{"id":1051,"q":null,"qs":null,"m":[],"best":null}]},"2-7f":{"k":"fight","mobs":[{"id":1714,"q":30,"qs":"遊戲檔","m":[["abyss_01",35]],"best":["abyss_01",35]}]},"2-10c":{"k":"fight","mobs":[{"id":1714,"q":30,"qs":"遊戲檔","m":[["abyss_01",35]],"best":["abyss_01",35]},{"id":1717,"q":30,"qs":"遊戲檔","m":[["abyss_01",45]],"best":["abyss_01",45]},{"id":1713,"q":30,"qs":"遊戲檔","m":[["abyss_02",17],["abyss_03",30]],"best":["abyss_03",30]},{"id":1716,"q":30,"qs":"遊戲檔","m":[["abyss_02",52],["abyss_03",41]],"best":["abyss_02",52]},{"id":1720,"q":1,"qs":"遊戲檔","m":[["abyss_03",2]],"best":["abyss_03",2]}],"note":"任務寫黃色、藍色俄希托斯；這裡把藍色對到灰俄希托斯、黃色對到俄希托斯，是照顏色推的。"},"2-12c":{"k":"fight","mobs":[{"id":1697,"q":1,"qs":"遊戲檔","m":[["odin_tem01",4]],"best":["odin_tem01",4]},{"id":1696,"q":1,"qs":"遊戲檔","m":[["odin_tem01",4]],"best":["odin_tem01",4]},{"id":1695,"q":1,"qs":"遊戲檔","m":[["odin_tem01",4]],"best":["odin_tem01",4]}]},"2-14":{"k":"fight","mobs":[{"id":1752,"q":20,"qs":"遊戲檔","m":[["odin_tem01",7]],"best":["odin_tem02",40]},{"id":1753,"q":20,"qs":"遊戲檔","m":[["odin_tem01",7]],"best":["odin_tem02",40]}]},"2-14a":{"k":"fight","mobs":[{"id":1697,"q":5,"qs":"遊戲檔","m":[["odin_tem01",4]],"best":["odin_tem01",4]},{"id":1696,"q":5,"qs":"遊戲檔","m":[["odin_tem01",4]],"best":["odin_tem01",4]},{"id":1695,"q":5,"qs":"遊戲檔","m":[["odin_tem01",4]],"best":["odin_tem01",4]}]},"2-11c":{"k":"fight","mobs":[{"id":1162,"q":20,"qs":"二手","m":[["lhz_fild01",170]],"best":["lhz_fild01",170]},{"id":1215,"q":20,"qs":"二手","m":[["lhz_fild01",45]],"best":["lhz_fild02",100]},{"id":1692,"q":20,"qs":"二手","m":[["lhz_fild02",40]],"best":["lhz_fild03",130]}]},"2-18e":{"k":"fight","mobs":[{"id":1652,"q":30,"qs":"遊戲檔","m":[["lhz_dun01",28]],"best":["lhz_dun01",28]},{"id":1654,"q":30,"qs":"遊戲檔","m":[["lhz_dun01",33]],"best":["lhz_dun01",33]},{"id":1653,"q":30,"qs":"遊戲檔","m":[["lhz_dun01",28]],"best":["lhz_dun01",28]},{"id":1656,"q":30,"qs":"遊戲檔","m":[["lhz_dun01",28]],"best":["lhz_dun01",28]},{"id":1655,"q":30,"qs":"遊戲檔","m":[["lhz_dun01",28]],"best":["lhz_dun01",28]},{"id":1657,"q":30,"qs":"遊戲檔","m":[["lhz_dun01",50]],"best":["lhz_dun01",50]}]},"2-18f":{"k":"fight","mobs":[{"id":2421,"q":30,"qs":"遊戲檔","m":[["lhz_dun02",25]],"best":["lhz_dun02",25]},{"id":2423,"q":30,"qs":"遊戲檔","m":[["lhz_dun02",25]],"best":["lhz_dun02",25]},{"id":2422,"q":30,"qs":"遊戲檔","m":[["lhz_dun02",25]],"best":["lhz_dun02",25]},{"id":2424,"q":30,"qs":"遊戲檔","m":[["lhz_dun02",25]],"best":["lhz_dun02",25]},{"id":2427,"q":30,"qs":"遊戲檔","m":[["lhz_dun02",25]],"best":["lhz_dun02",25]},{"id":2426,"q":30,"qs":"遊戲檔","m":[["lhz_dun02",25]],"best":["lhz_dun02",25]}]},"2-19a":{"k":"fight","mobs":[{"id":1638,"q":10,"qs":"遊戲檔","m":[["lhz_dun03",91]],"best":["lhz_dun03",91]},{"id":1639,"q":10,"qs":"遊戲檔","m":[["lhz_dun03",67]],"best":["lhz_dun03",67]},{"id":1637,"q":10,"qs":"遊戲檔","m":[["lhz_dun03",52]],"best":["lhz_dun03",52]},{"id":1634,"q":10,"qs":"遊戲檔","m":[["lhz_dun03",52]],"best":["lhz_dun03",52]},{"id":1635,"q":10,"qs":"遊戲檔","m":[["lhz_dun03",52]],"best":["lhz_dun03",52]},{"id":1636,"q":10,"qs":"遊戲檔","m":[["lhz_dun03",52]],"best":["lhz_dun03",52]}]},"3-7":{"k":"fight","mobs":[{"id":1139,"q":10,"qs":"二手","m":[["yuno_fild01",52]],"best":["yuno_fild01",52]},{"id":1368,"q":10,"qs":"二手","m":[["yuno_fild01",75]],"best":["yuno_fild01",75]}]},"3-9":{"k":"fight","mobs":[{"id":1386,"q":30,"qs":"遊戲檔","m":[["yuno_fild02",185]],"best":["yuno_fild02",185]}]},"3-9d":{"k":"fight","mobs":[{"id":1376,"q":15,"qs":"二手","m":[["yuno_fild02",50]],"best":["yuno_fild03",174]}]},"3-9e":{"k":"fight","mobs":[{"id":1372,"q":null,"qs":null,"m":[["yuno_fild08",36]],"best":["yuno_fild11",139]},{"id":1369,"q":null,"qs":null,"m":[["yuno_fild08",157]],"best":["yuno_fild09",182]}]},"3-9f":{"k":"mat","mobs":[{"id":1372,"q":null,"qs":null,"m":[["yuno_fild08",36]],"best":["yuno_fild11",139]},{"id":1369,"q":null,"qs":null,"m":[["yuno_fild08",157]],"best":["yuno_fild09",182]}]},"3-10a":{"k":"mat","mobs":[{"id":1372,"q":null,"qs":null,"m":[["yuno_fild08",36]],"best":["yuno_fild11",139]},{"id":1369,"q":null,"qs":null,"m":[["yuno_fild08",157]],"best":["yuno_fild09",182]}]},"3-10c":{"k":"fight","mobs":[{"id":1379,"q":null,"qs":null,"m":[["mag_dun02",46]],"best":["mag_dun02",46]},{"id":1384,"q":null,"qs":null,"m":[["mag_dun02",38]],"best":["mag_dun02",38]},{"id":1385,"q":null,"qs":null,"m":[["mag_dun02",40]],"best":["mag_dun02",40]}]},"3-12b":{"k":"fight","mobs":[{"id":1628,"q":10,"qs":"二手","m":[["ein_fild06",75]],"best":["ein_fild06",75]},{"id":1613,"q":20,"qs":"二手","m":[["ein_fild06",30]],"best":["ein_fild08",95]}]},"3-12f":{"k":"fight","mobs":[{"id":1628,"q":10,"qs":"二手","m":[["ein_fild06",75]],"best":["ein_fild06",75]},{"id":1613,"q":20,"qs":"二手","m":[["ein_fild06",30]],"best":["ein_fild08",95]}]},"3-13b":{"k":"fight","mobs":[{"id":1372,"q":10,"qs":"遊戲檔","m":[["yuno_fild11",139]],"best":["yuno_fild11",139]}]},"4-2c":{"k":"fight","mobs":[{"id":25189,"q":20,"qs":"遊戲檔","m":[["pay_fild11",100]],"best":["pay_fild11",100]},{"id":25190,"q":20,"qs":"遊戲檔","m":[["pay_fild11",40]],"best":["pay_fild11",40]},{"id":25192,"q":20,"qs":"遊戲檔","m":[["pay_fild11",40]],"best":["pay_fild11",40]}]},"4-3b":{"k":"fight","mobs":[{"id":25194,"q":null,"qs":null,"m":[["pay_fild05",35]],"best":["pay_fild05",35]},{"id":25195,"q":null,"qs":null,"m":[["pay_fild05",35]],"best":["pay_fild05",35]},{"id":25196,"q":null,"qs":null,"m":[["pay_fild05",35]],"best":["pay_fild05",35]},{"id":25197,"q":null,"qs":null,"m":[["pay_fild05",35]],"best":["pay_fild05",35]},{"id":25198,"q":null,"qs":null,"m":[["pay_fild05",35]],"best":["pay_fild05",35]}],"note":"任務只寫「驚駭森靈皇后」50 隻（遊戲檔）；這五種算哪幾種還沒確認。"}}};
+// ==STEPMOB-END==
 // 顯示層 NPC 名字對照：地圖資料（MAPDATA，客戶端 NPC 表）的名字與任務原文不同時，顯示用任務原文的名字；MAPDATA 本身不動
 var NPC_FIX={'莎比塔':'夏碧特','席麗卡':'錫麗卡','維修師 蘇寶米':'維修技師索寶米'};
 (function(){
@@ -4544,7 +4571,7 @@ function toastPlace(t){
 }
 function toast(msg){
   var t=document.getElementById('toast');t.classList.remove('act');ui.toastUndo=false;t.textContent=msg;t.classList.add('show');toastPlace(t);   // 批 26-A：show 加上去之後、畫面重畫之前量（同一輪程式裡，不會閃一下）
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},1400);
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2500);
 }
 // 「已記錄：…〔撤銷〕」：記錄類動作做完的提示，顯示 6 秒，帶一顆撤銷鈕（data-act="undo"，跟大卡底下「最近操作」的撤銷是同一個動作）
 function toastAct(msg,withUndo){
@@ -4556,7 +4583,7 @@ function toastAct(msg,withUndo){
     t.appendChild(b);t.classList.add('act');
   }else t.classList.remove('act');
   t.classList.add('show');toastPlace(t);   // 批 26-A：同 toast()
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},ui.toastUndo?6000:1400);
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},ui.toastUndo?6000:2500);
 }
 // ---- 局部更新（2026-11-21 批 5，方向 #38）：只「看」的動作（展開說明、任務原文、遇到問題、全部步驟的一行…）不整頁重畫，
 // 只切那一塊的 hidden／aria-expanded／字，捲動位置與焦點都留在原地；展開的狀態記在 ui.*，之後整頁重畫（renderFlow）時狀態一樣。
@@ -5136,12 +5163,12 @@ function renderHelpDlg(){
     ttl.textContent=c.t;tx.textContent=c.x;tx.hidden=false;
     lst.hidden=true;lst.innerHTML='';
     act.innerHTML='<button type="button" class="btn" data-hd="skip">略過</button>'
-      +'<button type="button" class="btn primary" data-hd="'+(last?'skip':'next')+'">'+(last?'知道了':'下一張')+'</button>';
+      +'<button type="button" class="btn primary" id="hdMain" autofocus data-hd="'+(last?'skip':'next')+'">'+(last?'知道了':'下一張')+'</button>';
   }else{
     step.textContent='';ttl.textContent='怎麼用';tx.textContent='';tx.hidden=true;
     lst.hidden=false;lst.innerHTML=helpListHtml();
     act.innerHTML='<button type="button" class="btn" data-hd="tour">看導覽卡</button>'
-      +'<button type="button" class="btn primary" data-hd="skip">關閉</button>';
+      +'<button type="button" class="btn primary" id="hdMain" autofocus data-hd="skip">關閉</button>';
   }
 }
 function openHelp(mode){
@@ -5150,11 +5177,22 @@ function openHelp(mode){
   renderHelpDlg();
   if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal();}else dlg.setAttribute('open','');
   dlg.scrollTop=0;
+  helpFocusMain();   // 批 32-B：焦點放主按鈕（導覽卡＝下一張／知道了，完整說明＝關閉），不落在「略過」
+}
+// 批 32-B：焦點放主按鈕。showModal 之後、換卡（renderHelpDlg 重畫按鈕）之後各呼叫一次
+function helpFocusMain(){var m=document.getElementById('hdMain');if(m&&m.focus)m.focus();}
+// 批 32-B：「？」鈕的字與樣式。沒看過說明（K.tourSeen 沒記）＝醒目（helpnew）；路線列藏著（第一次使用、第一次設定）時按鈕獨佔一列（helpwide）才帶長字，每日畫面只留「？」
+function helpBtnSync(){
+  var b=document.getElementById('helpBtn'),r=document.getElementById('route'),seen=!!K.tourSeen,wide=!!(r&&r.hidden);
+  if(!b)return;
+  b.className='tbtn helpbtn'+(seen?'':' helpnew')+(wide?' helpwide':'');
+  b.textContent=wide?(seen?'？ 怎麼用':'？ 第一次來？點這裡看怎麼用'):'？';
+  b.setAttribute('aria-label',seen?'怎麼用':'第一次來？點這裡看怎麼用');
 }
 function helpClosed(){
   var H=ui.help;if(!H)return;
   ui.help=null;
-  if(H.mode==='tour'&&!K.tourSeen){K.tourSeen=true;saveK();}
+  if(!K.tourSeen){K.tourSeen=true;saveK();helpBtnSync();}   // 批 32-B：導覽卡、完整說明關掉時都記「看過」，之後「？」鈕變回一般樣子
   var b=document.getElementById('helpBtn');if(b&&b.focus)b.focus();
 }
 function closeHelp(){
@@ -5732,6 +5770,7 @@ function stepHtml(s,isCur,hero,opts){
     else if(s.cmds){for(var i=0;i<s.cmds.length;i++)h+=cmdHtml(s.cmds[i],s,true);}
     if(s.found&&P.dog!=null)h+='<div class="small">小狗記在點 '+(P.dog+1)+'（只是紀錄，明天可參考）</div>';
     h+=heroMapHtml(s.id);
+    h+=stepMobsHtml(s.id);   // 批 31：這一步的怪（地圖下面、注意上面）
     h+=notesBlock(sp.keep,stepAggroText(s.id),s.mats);
     h+=detailHtml(s);
     if(opts&&opts.after)h+=opts.after;
@@ -5751,6 +5790,7 @@ function stepHtml(s,isCur,hero,opts){
     if(s.subs)h+=subsHtml(s,'s');
     else if(s.cmds){for(var j=0;j<s.cmds.length;j++)h+=cmdHtml(s.cmds[j],s);}
     if(s.found&&P.dog!=null)h+='<div class="small">小狗記在點 '+(P.dog+1)+'（只是紀錄，明天可參考）</div>';
+    h+=stepMobsHtml(s.id);   // 批 31：這一步的怪
     h+=notesBlock(sp.keep,stepAggroText(s.id),s.mats);
     h+=qtxHtml(s.id,scope);
     if(rec.r||rec.p)h+='<p class="cstat">目前：'+recStatText(rec)+(dn?'（已算做完）':'')+'</p>';
@@ -5928,6 +5968,125 @@ function stepAggroText(id){
   if(!hasMap(id))return '';
   var list=routeAggro(altShown(id)?mdLegsAlt(id):legsNow(id),(P.dog===null||P.dog===undefined)?null:P.dog,MAPDATA.maps,K.aggro);   // 批 11：大卡畫備用路線時，紅字看備用路線
   return list.length?aggroLine(list):'';
+}
+// ---- 這一步的怪（批 31）：資料是上面的 STEPMOB（由 路徑模擬\build_stepmob.py 產生）；這一段只讀它，不寫任何存檔、不改 P／K、沒有按鈕
+// 字一律放 TXT31（規格逐字在 RO資料\每日引導_這一步的怪_計畫_批31_2026-12-01.md 4-1，改字要先改計畫）；數字用 numZ，所有從資料來的字過 esc
+var TXT31={
+  head:'這一步的怪',
+  headMat:'材料不夠才要打的怪',
+  more:'還有 {n} 隻，展開看',
+  sep:'｜',
+  lv:'Lv{lv}',
+  body:'{ra}・{sz}',
+  ele:'{e} {lv} 級',
+  eleMini:'{e}{lv}',
+  weak:'最怕：{list}',
+  weakNone:'最怕：沒有（每種屬性都不超過 100%）',
+  weakMini:'怕 {list}',
+  weakMiniNone:'沒有剋牠的屬性',
+  resist:'最不怕：{list}',
+  zero:'（無效）',
+  hp:'HP {hp}（{src}）',
+  hpMini:'HP {hp}',
+  qty:'要 {q} 隻（{src}）',
+  qtyNone:'隻數看任務視窗',
+  here:'這一步的圖：{list}',
+  hereItem:'{map}{n} 隻',
+  bestSame:'（這張最多）',
+  best:'；最多：{map}{n} 隻',
+  mapCode:'{name}（{code}）',
+  qtyShort:'要 {q} 隻',
+  zeroShort:'無效：{list}',
+  detSum:'看每隻的完整資料',
+  foot:'屬性倍率是來源網站的二手資料；跟「怪物查詢」分頁用的是同一份資料。'
+};
+var SM_MINI_MAX=3;   // 迷你面板最多列幾隻；量到太高就改 2（要跟計畫 SM31.miniMax 一起改）
+function smFill(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return Object.prototype.hasOwnProperty.call(o,k)?String(o[k]):m;});}
+function stepMobOf(id){return (typeof STEPMOB==='object'&&STEPMOB&&STEPMOB.steps&&STEPMOB.steps[id])||null;}
+// 最怕（倍率 >100 的最大一層；那一層只有 1 個屬性就再加第二層）／最不怕（倍率 <100 的最小一層，0 加「（無效）」）；同一層的屬性照 eles 順序；沒有回空字串
+function smTierText(et,want){
+  var vals=[],out=[],i,t,v,layer,take;
+  for(i=0;i<et.length;i++){v=et[i];if((want==='weak'?v>100:v<100)&&vals.indexOf(v)<0)vals.push(v);}
+  vals.sort(function(a,b){return want==='weak'?b-a:a-b;});
+  take=Math.min(vals.length,want==='weak'?2:1);
+  for(t=0;t<take;t++){
+    layer=[];
+    for(i=0;i<et.length;i++){if(et[i]===vals[t])layer.push(STEPMOB.eles[i]);}
+    out.push(layer.join('、')+' '+vals[t]+'%'+(vals[t]===0?TXT31.zero:''));
+    if(want==='weak'&&t===0&&layer.length>1)break;
+  }
+  return out.join('；');
+}
+// 地圖名：先用每日引導自己的叫法 mapLabel（回的不是代號就用它），沒有才用怪物頁的名字（STEPMOB.maps），再沒有回代號
+function smMapName(code){var n=mapLabel(code);return (n&&n!==code)?n:((STEPMOB&&STEPMOB.maps&&STEPMOB.maps[code])||code);}
+// 名稱自己帶括號（最後一個字是「）」）就不附代號：跟 zhifyHtml 同一條規則（test_v5 守著）；改這裡要連 zhifyHtml 一起看
+function smMapHtml(code){var n=smMapName(code);return (n===code||/）$/.test(n))?esc(n):esc(n)+'<span class="zc">（'+esc(code)+'）</span>';}
+// 這一步的圖＋最多的圖（HTML）；m 是空的（刷怪表沒有）回空字串
+function smHereText(e){
+  var m=e.m||[],b=e.best,list=[],inM=false,i,x;
+  if(!m.length)return '';
+  for(i=0;i<m.length;i++){
+    x=smFill(TXT31.hereItem,{map:smMapHtml(m[i][0]),n:numZ(m[i][1])});
+    if(b&&b[0]===m[i][0]){x+=TXT31.bestSame;inM=true;}
+    list.push(x);
+  }
+  x=smFill(TXT31.here,{list:list.join('、')});
+  if(b&&!inM)x+=smFill(TXT31.best,{map:smMapHtml(b[0]),n:numZ(b[1])});
+  return x;
+}
+// 大卡的一隻（li 裡面的 HTML）
+function smLineBig(e){
+  var mo=STEPMOB.mobs[String(e.id)],p=[],w,r,x;
+  if(!mo)return '';
+  p.push('<b>'+esc(mo.n)+'</b> '+smFill(TXT31.lv,{lv:esc(mo.lv)}));
+  p.push(smFill(TXT31.body,{ra:esc(STEPMOB.races[mo.ra]),sz:esc(STEPMOB.sizes[mo.sz])}));
+  p.push(smFill(TXT31.ele,{e:esc(STEPMOB.eles[mo.ele]),lv:esc(mo.elv)}));
+  w=smTierText(mo.et,'weak');p.push(w?smFill(TXT31.weak,{list:esc(w)}):TXT31.weakNone);
+  r=smTierText(mo.et,'resist');if(r)p.push(smFill(TXT31.resist,{list:esc(r)}));
+  if(mo.hp!=null)p.push(smFill(TXT31.hp,{hp:numZ(mo.hp),src:esc(mo.hs)}));
+  p.push(e.q==null?TXT31.qtyNone:smFill(TXT31.qty,{q:esc(e.q),src:esc(e.qs)}));
+  x=smHereText(e);if(x)p.push(x);
+  return p.join(TXT31.sep);
+}
+// 迷你面板的一列（純文字，呼叫的人負責 esc）：名字｜屬性級數｜怕什麼｜血量（有才寫）
+function smLineMini(e){
+  var mo=STEPMOB.mobs[String(e.id)],w,p;
+  if(!mo)return '';
+  w=smTierText(mo.et,'weak');
+  p=[mo.n,smFill(TXT31.eleMini,{e:STEPMOB.eles[mo.ele],lv:mo.elv}),w?smFill(TXT31.weakMini,{list:w}):TXT31.weakMiniNone];
+  if(mo.hp!=null)p.push(smFill(TXT31.hpMini,{hp:numZ(mo.hp)}));
+  return p.join(TXT31.sep);
+}
+// 大卡外層精簡列的一隻（li 裡面的 HTML）：名字｜屬性級數｜怕什麼｜血量（有才寫）｜要 N 隻（有才寫，不寫來源）｜無效：倍率剛好是 0 的屬性（有才寫，打不動的不能收起來）
+function smLineShort(e){
+  var mo=STEPMOB.mobs[String(e.id)],w,p,z=[],i;
+  if(!mo)return '';
+  w=smTierText(mo.et,'weak');
+  p=['<b>'+esc(mo.n)+'</b>',esc(smFill(TXT31.eleMini,{e:STEPMOB.eles[mo.ele],lv:mo.elv})),esc(w?smFill(TXT31.weakMini,{list:w}):TXT31.weakMiniNone)];
+  if(mo.hp!=null)p.push(esc(smFill(TXT31.hpMini,{hp:numZ(mo.hp)})));
+  if(e.q!=null)p.push(esc(smFill(TXT31.qtyShort,{q:e.q})));
+  for(i=0;i<mo.et.length;i++){if(mo.et[i]===0)z.push(STEPMOB.eles[i]);}
+  if(z.length)p.push(esc(smFill(TXT31.zeroShort,{list:z.join('、')})));
+  return p.join(TXT31.sep);
+}
+// 大卡與目錄卡上「這一步的怪」那一塊；這一步沒有怪回空字串。交材料的步驟（k 是 mat）標題換成 headMat
+// 兩層：外層每隻一列精簡列（ul.smob-s）；note 在外面（提醒不能收起來）；完整資料（長列＋foot）收進預設收合的 <details>（不記展開狀態，畫面重畫就回到收合）
+function stepMobsHtml(id){
+  var s=stepMobOf(id),a='',b='',i;
+  if(!s||!s.mobs||!s.mobs.length)return '';
+  for(i=0;i<s.mobs.length;i++){a+='<li>'+smLineShort(s.mobs[i])+'</li>';b+='<li>'+smLineBig(s.mobs[i])+'</li>';}
+  return '<div class="smob"><p class="smob-h">'+(s.k==='mat'?TXT31.headMat:TXT31.head)+'</p><ul class="smob-s">'+a+'</ul>'+(s.note?'<p class="small smob-note">'+esc(s.note)+'</p>':'')+'<details class="smob-d"><summary>'+TXT31.detSum+'</summary><ul class="smob-l">'+b+'</ul><p class="small smob-foot">'+TXT31.foot+'</p></details></div>';
+}
+// 迷你面板「目前」那行下面的怪（#nowMobs 的內容）：只有 #nowLine 正在顯示某一步的名字（沒被抽籤擋住）、那一步有怪、而且不是交材料步驟時才有；最多 SM_MINI_MAX 列，多的收成一列「還有 N 隻，展開看」
+function nowMobsHtml(cur){
+  var s=stepMobOf(cur),g,h='',n,i;
+  if(!s||s.k==='mat'||!s.mobs||!s.mobs.length)return '';
+  g=stepGate(cur);
+  if(g&&g.why==='choice')return '';
+  n=Math.min(s.mobs.length,SM_MINI_MAX);
+  for(i=0;i<n;i++)h+='<div class="nmrow">'+esc(smLineMini(s.mobs[i]))+'</div>';
+  if(s.mobs.length>n)h+='<div class="nmrow nmmore">'+esc(smFill(TXT31.more,{n:s.mobs.length-n}))+'</div>';
+  return h;
 }
 function assistHtml(id,items,scope){
   if(!items.length)return '';
@@ -7551,6 +7710,7 @@ function renderTop(all,cur){
   document.getElementById('stLine').innerHTML=main?esc(main)+'<span class="small">　'+esc(sub)+'</span>':esc(line);
   document.getElementById('stOre').textContent=ore;
   document.getElementById('route').hidden=(mode!=='daily');
+  helpBtnSync();   // 批 32-B：路線列藏不藏會影響「？」鈕要不要帶長字
   var ds=(mode==='daily')?dayState():'ok',dcard=(ds==='start'||ds==='ask'),dl=document.getElementById('dayLabel');
   if(ds==='old')dl.innerHTML='這是舊的一天（遊戲日 '+esc(P.day)+'） <button type="button" class="btn mini" data-act="daylist">開始今天</button>';
   else dl.textContent='遊戲日 '+(ds==='ask'?gameDay(new Date()):P.day);
@@ -7578,6 +7738,9 @@ function renderTop(all,cur){
     var wsay=(mode==='daily'&&cur&&!dcard&&ui.where&&ui.where.cur===cur)?whereSayText(ui.where):'';
     nl.setAttribute('aria-label',(mode==='daily'&&cur&&!dcard)?nl.textContent+(wsay?' '+wsay:'')+' 點一下回到大卡':nl.textContent);
   }
+  // 批 31：#nowLine 正在顯示某一步的名字時，下面多幾列這一步的怪（只給遊戲內面板迷你模式用；網頁自己的樣式永遠藏著）
+  var nm=document.getElementById('nowMobs');
+  if(nm){var nmh=(mode==='daily'&&cur&&!dcard)?nowMobsHtml(cur):'';nm.innerHTML=nmh;nm.hidden=!nmh;}
   // 批 26-A：頂部不黏的那一行（#stLine）跟黏頂的那一行（#nowLine）字一樣時（第一次使用、第一次設定、今天還沒開始、收工後）只留黏頂那行；有 main（正在做某一步）時兩邊本來就不同
   var stl=document.getElementById('stLine');
   if(stl)stl.hidden=!!(!main&&nl&&nl.textContent===line);
@@ -9089,7 +9252,7 @@ var RESET_OPTS=[
   {k:'setup',t:'回到第一次設定',d:'把第一次設定的進度清掉，重新從「第一次來嗎？」開始。不會清今天的勾選。',done:'已回到第一次設定'},
   {k:'hist',t:'清歷史耗時',d:'清掉你做每一步花多久的紀錄。不會清今天的進度、怪物標記、第一次設定。',done:'歷史耗時已清掉'},
   {k:'mobs',t:'清怪物標記',d:'清掉你標的「會主動打我／不會主動打我」。不會清其他東西。',done:'怪物標記已清掉'},
-  {k:'all',t:'全部清空',d:'以上全部，再加上回報筆記、導覽已看過、最近操作、加做任務的開關與前置紀錄、填的等級。主題會保留。',done:'已全部清空'}
+  {k:'all',t:'全部清空',d:'以上全部，再加上回報筆記、導覽已看過、最近操作、加做任務的開關與前置紀錄、填的等級。主題與來源標籤的設定會保留。這個不能撤銷。',done:'已全部清空'}
 ];
 // 各種重置清掉什麼：today＝P（今天的進度；先存一份撤銷快照，完成後回到今天開始卡）；setup＝第一次設定；hist＝K.hist；mobs＝K.aggro；all＝以上全部＋K.report＋K.tourSeen＋最近操作（撤銷清單）
 function doReset(kind){
@@ -9259,7 +9422,7 @@ document.getElementById('setupShow').addEventListener('click',function(){
     saveK();renderSetup();renderFlow();scrollToHero();
   });
 });
-document.getElementById('helpBtn').addEventListener('click',function(){openHelp('help');});
+document.getElementById('helpBtn').addEventListener('click',function(){openHelp(K.tourSeen?'help':'tour');});   // 批 32-B：沒看過的人開 3 張導覽卡，看過的人開完整說明
 try{window.addEventListener('resize',syncStickyH);window.addEventListener('load',syncStickyH);}catch(e){}   // 轉向、換字型、字型載入後固定列的高度會變
 (function(){
   var dlg=document.getElementById('helpDlg');
@@ -9269,8 +9432,8 @@ try{window.addEventListener('resize',syncStickyH);window.addEventListener('load'
     var b=t.closest?t.closest('[data-hd]'):null;
     if(!b||!ui.help)return;
     var v=b.getAttribute('data-hd');
-    if(v==='next'){ui.help.i=Math.min(ui.help.i+1,DATA.tour.length-1);renderHelpDlg();}
-    else if(v==='tour'){ui.help={mode:'tour',i:0};renderHelpDlg();}
+    if(v==='next'){ui.help.i=Math.min(ui.help.i+1,DATA.tour.length-1);renderHelpDlg();helpFocusMain();}
+    else if(v==='tour'){ui.help={mode:'tour',i:0};renderHelpDlg();helpFocusMain();}
     else closeHelp();
   });
   dlg.addEventListener('close',helpClosed);
@@ -9347,6 +9510,18 @@ document.getElementById('themeBtn').addEventListener('click',function(){
     K.theme=(K.theme==='light')?'dark':(K.theme==='dark')?undefined:'light';
     if(K.theme===undefined)delete K.theme;
     saveK();applyTheme();
+  });
+});
+// 批 32-B：來源標籤收起（顯示偏好，比照主題：存在 K.tagsOff，不進撤銷、「全部清空」不清）。收起時 <html data-tags="off">，顯示時不寫這個屬性
+function applyTags(){
+  var root=document.documentElement,off=!!K.tagsOff;
+  if(off)root.setAttribute('data-tags','off');else root.removeAttribute('data-tags');
+  var b=document.getElementById('tagBtn');if(b)b.textContent='來源標籤：'+(off?'收起':'顯示');
+}
+document.getElementById('tagBtn').addEventListener('click',function(){
+  syncPress(function(){
+    if(K.tagsOff)delete K.tagsOff;else K.tagsOff=true;
+    saveK();applyTags();toast(K.tagsOff?'來源標籤收起來了':'來源標籤顯示了');
   });
 });
 
@@ -9886,10 +10061,10 @@ function drawMap(ts,tgt){
 // 啟動
 autoNewDay();ui.ownDay=(P.day===gameDay(new Date()))?P.day:null;   // 打開頁面時就是舊的一天（上一輪還有進度）→ 由今天開始卡處理，不出「開著頁面跨過 4 點」的橫幅
 var syncUiR=syncUiLoad();   // 批 23-C：網頁自己換新後，把換新前的展開狀態放回 ui（第一次畫之前）；手動重新整理不還原
-renderStatic();renderSetup();renderPack();renderReportFields();renderFlow();renderBanner();applyTheme();renderResetLine();
+renderStatic();renderSetup();renderPack();renderReportFields();renderFlow();renderBanner();applyTheme();applyTags();renderResetLine();
 if(storeBad)document.getElementById('storeWarn').hidden=false;
 syncUiAfter(syncUiR);   // 批 23-C：打開記下的面板；捲動位置的保險放在 load 事件裡
-if(!K.tourSeen)openHelp('tour');
+// 批 32-B：開頁不再自動打開說明卡（沒看過說明的人，「？」鈕會變醒目，按了才開導覽卡）
 // 批 22-B4：載入完成。記下時間（防連環用）；讀「網頁自己換新」前留下的訊息（讀完就刪）。沒有訊息＝玩家打開或手動重新整理，防連環的計數歸零
 syncReadyAt=Date.now();
 (function(){
@@ -9918,7 +10093,7 @@ document.addEventListener('visibilitychange',function(){
       <a class="mt-tab mt-link" id="mtViewShop" href="https://event.gnjoy.com.tw/RoZ/RoZ_ShopSearch" target="_blank" rel="noopener noreferrer">露天查詢<span class="mt-ext" aria-hidden="true">↗</span><span class="mt-sr">（開新分頁到官方網站）</span></a>
     </div>
   </div>
-  <div class="mt-err" id="monErr" role="alert" hidden><span>怪物查詢打不開。請確認 monsters.html 跟這個網頁放在同一個資料夾。</span><button type="button" class="mt-retry" id="monRetry">再試一次</button></div>
+  <div class="mt-err" id="monErr" role="alert" hidden><span>怪物查詢打不開。請按『再試一次』；還是不行就重新整理網頁。</span><button type="button" class="mt-retry" id="monRetry">再試一次</button></div>
   <iframe class="mt-frame" id="monFrame" title="怪物查詢"></iframe>
 </div>
 <script id="monTabJs">
