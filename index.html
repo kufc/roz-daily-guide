@@ -2540,10 +2540,11 @@ var NPC_FIX={'莎比塔':'夏碧特','席麗卡':'錫麗卡','維修師 蘇寶�
 
 // ==LOGIC-START==
 function pad2(n){return n<10?'0'+n:''+n;}
-// 遊戲日：04:00 重置，04:00 前算前一天（用本機時間）
+// 遊戲日：台灣時間 04:00 重置，04:00 前算前一天。2026-12-06 第七次外部檢查：固定用台灣時間（UTC+8，台灣沒有日光節約），不看電腦的時區
+var TW_SHIFT=(8-4)*3600*1000;   // 台灣時間再往回 4 小時＝遊戲日的「午夜」
 function gameDay(d){
-  var t=new Date(d.getTime()-4*3600*1000);
-  return t.getFullYear()+'-'+pad2(t.getMonth()+1)+'-'+pad2(t.getDate());
+  var t=new Date(d.getTime()+TW_SHIFT);
+  return t.getUTCFullYear()+'-'+pad2(t.getUTCMonth()+1)+'-'+pad2(t.getUTCDate());
 }
 // 抽籤情境 ch：{抽籤鍵:選項值}。畫面用 TC() 帶進來時另有三個特別欄位：
 //   _done＝今天的紀錄（needOuting 要看「步驟有沒有被跳過」）、_p＝祭司另外抽到不一樣時的抽籤（任一支符合就顯示）、
@@ -3534,8 +3535,8 @@ function markedMobs(maps,mine){
 function markText(v){return v==='y'?'會主動打我':'不會主動打我';}
 // ---- 重置時間：遊戲日在 04:00 換（見 gameDay）。now＝毫秒數或 Date
 function nextResetMs(now){
-  var t=new Date(+now-4*3600*1000);
-  return new Date(t.getFullYear(),t.getMonth(),t.getDate()+1,0,0,0,0).getTime()+4*3600*1000;
+  var t=new Date(+now+TW_SHIFT);   // 同 gameDay：固定台灣時間 04:00
+  return Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()+1,0,0,0,0)-TW_SHIFT;
 }
 // 離下次重置還有多久（分鐘進位，不會顯示 0 分）：「X 小時 Y 分」，不到 1 小時只寫「Y 分」
 function resetLeftText(now){
@@ -4236,6 +4237,16 @@ function healP(){
 }
 healP();
 K.setupChecks=K.setupChecks||{};K.report=K.report||{};
+// 2026-12-06 第七次外部檢查：回報筆記只收「一般物件＋字串值」。陣列或壞值會讓新筆記存不進去、複製回報出錯；數字轉成字，其他型別丟掉
+(function(){
+  var r=K.report,k;
+  if(!r||typeof r!=='object'||Array.isArray(r)){K.report={};return;}
+  for(k in r){
+    if(!Object.prototype.hasOwnProperty.call(r,k))continue;
+    if(typeof r[k]==='number'&&isFinite(r[k]))r[k]=String(r[k]);
+    else if(typeof r[k]!=='string')delete r[k];
+  }
+})();
 // 第一次設定每項的答案：true 做過了／'no' 還沒／'unk' 不確定（略過）／'cant' 這裡記不了（只有帶 cant 欄位的設定項，目前是 u7）。舊版是 true／false：false 當沒回答（刪掉），其他壞值也刪；沒有 K.setupV 的舊資料照現值轉換、不補答案（顯示時當「未確認」），寫入 K.setupV=2
 // 2026-11-22 批 13：記點改兩格。舊的 u7『做過了』是三格，重新問一次（引導中途的改成『還沒』讓引導帶到它）；u8、u9 不再存在。寫入 K.setupV=3
 (function(){
@@ -9485,6 +9496,15 @@ function syncReportSave(){
   }else saveK();
   syncDirtyR={};
 }
+// 2026-12-06 第七次外部檢查：打完字 300 毫秒內就關頁／重新整理／切走，等待中的「記一句」與回報筆記先存，不等計時器
+function hasDirty(o){for(var k in o){if(Object.prototype.hasOwnProperty.call(o,k))return true;}return false;}
+function flushTyping(){
+  if(syncGone)return;   // 正在整頁換新：syncMergeAll 已處理
+  if(hasDirty(syncDirtyN)){clearTimeout(ntTimer);syncNoteSave();}
+  if(hasDirty(syncDirtyR)){clearTimeout(rpTimer);syncReportSave();}
+}
+document.getElementById('reportPanel').addEventListener('change',function(){flushTyping();});   // 同「記一句」：離開輸入格就存
+try{window.addEventListener('pagehide',flushTyping);}catch(e){}
 // 批 22-B4：收到別的分頁的通知／輸入框失焦／回到前景
 try{window.addEventListener('storage',function(e){
   if(storeBad)return;
@@ -10079,7 +10099,8 @@ syncReadyAt=Date.now();
 function minuteTick(){checkDay();renderResetLine();holdTick();}   // 改：批 25-B，先不交那天每分鐘換藥水與離 4 點的字
 setInterval(minuteTick,60000);
 document.addEventListener('visibilitychange',function(){
-  if(!document.hidden){
+  if(document.hidden){flushTyping();return;}   // 2026-12-06：切到背景（手機關頁常常只有這個事件）先存打到一半的字
+  {
     if(syncHid||syncStale()){syncHid=false;syncReload('remote');return;}   // 批 22-B4：背景時別的分頁改過，回到前景才換一次；先換再跑 minuteTick，不然 checkDay 的寫入會先被擋
     minuteTick();
   }
