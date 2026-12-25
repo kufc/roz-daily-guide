@@ -560,6 +560,20 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
 :root[data-brief="on"] .briefrow{display:flex}
 :root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.hero-mapwrap,:root[data-brief="on"] .hero-step:not([data-full]) .etas,:root[data-brief="on"] .hero-step:not([data-full]) .whybtn,:root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.detail,:root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.notes .matfast,:root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.notebar,:root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.undoline [data-act="undoall"],:root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.notes>li.nx{display:none}
 :root[data-brief="on"] .hero-step:not([data-full]) .briefrow~.notes>li:not(.mobwarn):not(.matfast):not(.nx){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;list-style:none;border-left:3px solid var(--line);padding-left:8px}
+/* 批 36：大卡上面的順路步（不用按）與「用哪一種」兩顆鈕。不套卡片、用分隔線 */
+.runbox{padding:12px 14px 6px;border-bottom:2px solid var(--line);overflow-wrap:anywhere}
+.runhead{margin:0 0 4px;font-weight:800;font-size:16px}
+.runrow{padding:6px 0}
+.runrow+.runrow{border-top:1px solid var(--line)}
+.rungoal{margin:0 0 4px;font-weight:700;font-size:16px}
+.runno{margin-right:6px}
+.runrow .mobwarn{margin:2px 0 4px}
+.runrow .btn.mini{min-height:44px}
+.runnext{margin:0;padding:8px 14px 0;font-weight:800;font-size:16px}
+.runnext+.sh{padding-top:2px}
+.runmore{font-size:16px}
+.verpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.verpick .ck{flex:0 1 auto;min-height:44px;font-size:15px}
 .unkbox{margin:10px 0 0;padding:8px 10px;border:2px dashed var(--warn);border-radius:10px;background:var(--warn-soft)}
 .unkbox p{margin:0 0 6px;font-weight:700}
 .trouble{margin:8px 0 0;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--surface2)}
@@ -733,7 +747,7 @@ p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);ba
     <button class="btn" id="setupShow" type="button" hidden>重新顯示第一次設定</button>
     <button class="tbtn" id="themeBtn" type="button">主題：自動</button>
     <button class="tbtn" id="tagBtn" type="button">來源標籤：顯示</button>
-    <button class="tbtn" id="briefBtn" type="button">步驟卡片：精簡</button>
+    <button class="tbtn" id="briefBtn" type="button">版本：進階</button>
   </div>
   <p class="small" id="storeWarn" hidden>這個瀏覽器擋住了儲存功能：頁面照常能用，但關掉後不會記住進度。</p>
 </main>
@@ -2439,7 +2453,7 @@ var DATA = {
     ]
   },
   help: [
-    '這頁怎麼用：照最上面那張大卡做。每一步做完，按大卡上說出那個動作的按鈕（例如「兩支都接到任務了」），會自動換成下一步。按錯了按「撤銷」。想看全部步驟，打開「全部步驟」。',
+    '這頁怎麼用：照最上面那張大卡做。做完了，按大卡上說出那個動作的按鈕，會自動換成下一步。「版本：進階」時，走過去、接任務不用另外按，會跟下一步併在同一張大卡；想一步一步按，把版本換成「第一次使用」。按錯了按「撤銷」。想看全部步驟，打開「全部步驟」。',
     '不知道要走去哪：看大卡上的地圖，點一下可以放大。綠點是這段路線的起點，不會跟著角色移動；紅色圖釘是要去的地方，沿著線走。走到橘色方塊會換到另一張圖。',
     '「上次確認」和「修改位置」：網頁不會即時追蹤位置，是照你按的按鈕記的。你按了某一步的完成按鈕，就記成你在那一步的終點；每天開始時由你選起點。不對的話（例如用了蝴蝶翅膀、傳送），按最上面的「修改位置」。沒有從你位置出發的路線時，大卡只畫目的地。',
     '要找東西的步驟（找小狗、卵殼棲息地、香菇、哈比的巢穴）：每個要找的點，圖上都有編號和座標，圖下面也各有一顆導航指令，點一下就複製。',
@@ -4617,7 +4631,7 @@ if(!(K.histV>=2)){(function(){var hk=['1-5','3-4','3-5','3-7'],i;for(i=0;i<hk.le
 // 批 13：1-5、1-6、3-5、3-10 從開門改回走路，舊耗時是開門量的，丟掉（K.histV＝3）。放在 histV 2 後面（沒有 histV 的舊資料兩段都跑）；上一行的條件因此從 !==2 改成 !(>=2)，否則 histV 已是 3 的存檔每次載入都會被當成 v2 重清一次
 if(K.histV!==3){(function(){var hk=['1-5','1-6','3-5','3-10'],i;for(i=0;i<hk.length;i++)delete K.hist[hk[i]];})();K.histV=3;saveK();}
 
-var ui={open:{},noteOpen:{},detOpen:{},askOpen:{},qtxOpen:{},ptsAll:{},ptView:{},editOpen:{},undoAll:false,toastUndo:false,splitOpen:{},split2:{},choiceOpen:{},pickAsk:null,heroV:null,heroKey:undefined,help:null,mobOpen:{},mobPick:null,rsArm:null,rsTrig:null,ptConfirm:null,
+var ui={open:{},runOpen:{},noteOpen:{},detOpen:{},askOpen:{},qtxOpen:{},ptsAll:{},ptView:{},editOpen:{},undoAll:false,toastUndo:false,splitOpen:{},split2:{},choiceOpen:{},pickAsk:null,heroV:null,heroKey:undefined,help:null,mobOpen:{},mobPick:null,rsArm:null,rsTrig:null,ptConfirm:null,
   optAsk:null,huntOpen:{},huntAsk:null,xOpen:{},lvErr:{},whyOpen:{},findAll:{},atMode:null,atPin:false,crossAsk:false,ownDay:null,newDayCur:null,stuckOpen:{},packOpen:{},hintOff:{},nRender:0,restShown:false,altView:{},obAsk:null,repDoneOpen:false,fullOpen:{},lvOpen:null,lvTwo:null};   // altView 批 11：大卡地圖畫備用路線還是開門落點（鍵＝步驟 id，true 備用／false 開門；沒有＝照設定預設，見 altShown，不存檔）／whyOpen「為什麼是這裡？」展開／findAll「查看全部 N 個搜尋點」（鍵：正式清單 'n:步驟'、預覽清單 'p:步驟'，各自獨立）／atMode 'start'＝修改位置視窗是從今天開始卡開的／crossAsk 開著頁面跨過凌晨 4 點、還沒回答／ownDay 這個頁面載入或開始時看的遊戲日／newDayCur 玩家已經按過「開始新的一天」的那個遊戲日（不再問）
 // stuckOpen「遇到問題」展開／packOpen 出門前檢查每列「去哪取得」（鍵 '列號'）與「資料有分歧」（鍵 '列號:div'）／hintOff 未知步驟的提示收起了／nRender 整頁重畫（renderFlow）的次數（測試用：「看」類動作不該讓它增加）／restShown 休息回來那張卡已經畫過
 
@@ -5242,6 +5256,8 @@ function mapBtnHtml(id){
   if(findOnlyPages(id))return '<button type="button" class="mapbtn" data-act="map" data-id="'+esc(id)+'"><span aria-hidden="true">🗺</span> 查看地圖：要找的點在哪</button>';
   return '';
 }
+// 批 36：同一顆地圖鈕的小鈕版（順路步與它下面的主步用，跟其他小鈕排同一列）
+function mapMiniHtml(id){return mapBtnHtml(id)?'<button type="button" class="btn mini" data-act="map" data-id="'+esc(id)+'">看地圖</button>':'';}
 // ---- 說明／導覽彈窗：mode 'tour'＝3 張導覽卡（第一次開頁自動跳）；'help'＝完整說明
 function helpListHtml(){
   var h='<ul class="notes help">';
@@ -5417,7 +5433,7 @@ function refreshPts(id){
   refreshHeroMap(id);
   ha=document.getElementById('heroAt');
   if(ha&&ui.where&&ui.where.cur===id)ha.innerHTML=whereSayInner(ui.where);
-  renderTop(allVisibleSteps(),curStepId());
+  renderTop(allVisibleSteps(),mainStepId());
 }
 // 大卡地圖標題（2026-11-21 批 3）：「前往〈去哪〉｜第 i／n 張：從〈地名〉出發／穿過〈地名〉／目的地」；單張「前往〈去哪〉｜目的地」；只有搜尋點（卵殼）「前往〈去哪〉｜搜尋點」
 // 只說這張圖在路線上的角色，不說人在不在這張——位置只由按鈕決定（裁決 C3、C11）。〈去哪〉取步驟的 to 欄位
@@ -5848,8 +5864,8 @@ function detailHtml(s){
 // 批 35：大卡那一列兩顆小鈕。〔看地圖〕只有有地圖的步驟才畫（跟大卡地圖同一組 data-c／data-pg，呼叫前 heroMapHtml 已經放好 ui.heroV）
 // more＝精簡時整條藏起來的「注意」條數（第 5 條起；主動怪提醒一律顯示、不算），寫在鈕上
 function briefOpenTxt(more){return '展開這一步的說明'+(more>0?'（還有 '+more+' 條注意）':'');}
-function briefRowHtml(id,withMap,more){
-  var e=esc(id),open=!!ui.fullOpen[id],V=ui.heroV,h='<div class="secrow briefrow">';
+function briefRowHtml(id,withMap,more,mini){
+  var e=esc(id),open=!!ui.fullOpen[id],V=ui.heroV,h='<div class="secrow briefrow">'+(mini||'');
   if(withMap)h+='<button type="button" class="btn mini" data-act="map" data-id="'+e+'"'+(V.heroC!==null&&V.heroC!==undefined?' data-c="'+V.heroC+'"':' data-pg="'+V.i+'"')+'>看地圖</button>';
   return h+'<button type="button" class="btn mini" data-act="fullopen" data-id="'+e+'" data-more="'+more+'" aria-expanded="'+open+'">'+(open?'收起說明':briefOpenTxt(more))+'</button></div>';
 }
@@ -5872,6 +5888,8 @@ function stepHtml(s,isCur,hero,opts){
   var gt=stepGoalT(s,hero);   // 批 11-6：3-1、3-8 走路版、3-4 沒交便當版的字
   var tg=(s.ore&&!memoOff(s)&&!/🔵/.test(gt.t)?' <span class="oreb">🔵</span>':'')+chainTagHtml(s.id)+diffTagHtml(s)+(isOptStep(s)?' <span class="xtag">加做</span>':'')+(sk?' <span class="skiptag">今天不做</span>':'');
   // 大卡（2026-11-21 批 4）：目標句是主角（大字），步驟編號縮成小字；目錄裡展開的卡維持標題 t＋編號
+  var run=(hero&&ui.run&&ui.run.main===s.id)?ui.run.rows:[];   // 批 36：順路步放在大卡目標句上面
+  if(run.length)h+=runBoxHtml(run)+'<p class="runnext">再做這一步</p>';
   if(hero)h+='<div class="sh"><h3 class="goal">'+fmt(gt.goal||gt.t)+tg+'</h3><span class="sid sm">'+esc(s.id)+'</span></div>';
   else h+='<div class="sh"><span class="sid">'+esc(s.id)+'</span><h3>'+(isCur?'<span class="now">現在</span>':'')+fmt(gt.t)+tg+'</h3></div>';
   if(sk&&rec.by)h+=skipWhyHtml(s,rec);
@@ -5887,8 +5905,8 @@ function stepHtml(s,isCur,hero,opts){
     else if(stepPts(s))h+='<div id="ptc-'+esc(s.id)+'">'+ptCmdsHtml(s)+'</div>';
     else if(s.cmds){for(var i=0;i<s.cmds.length;i++)h+=cmdHtml(s.cmds[i],s,true);}
     if(s.found&&P.dog!=null)h+='<div class="small">小狗記在點 '+(P.dog+1)+'（只是紀錄，明天可參考）</div>';
-    var mh=heroMapHtml(s.id);
-    h+=briefRowHtml(s.id,mh!=='',Math.max(0,sp.keep.length-BRIEF_NOTES))+mh;   // 批 35：指令之後、地圖之前的〔看地圖〕〔展開這一步的說明〕（完整模式用樣式藏起來）
+    var mh=run.length?'':heroMapHtml(s.id);   // 批 36：有順路步時主步不畫內嵌地圖，用「查看地圖」鈕
+    h+=briefRowHtml(s.id,mh!=='',Math.max(0,sp.keep.length-BRIEF_NOTES),run.length?mapMiniHtml(s.id):'')+mh;   // 批 35：指令之後、地圖之前的〔看地圖〕〔展開這一步的說明〕（完整模式用樣式藏起來）
     h+=stepMobsHtml(s.id);   // 批 31：這一步的怪（地圖下面、注意上面）
     h+=notesBlock(sp.keep,stepAggroText(s.id),s.mats,true);
     h+=detailHtml(s);
@@ -5918,6 +5936,22 @@ function stepHtml(s,isCur,hero,opts){
     h+=noteHtml(s.id,scope);
   }
   return h+'</div></article>';
+}
+// ---- 批 36：大卡上面的順路步清單（走過去、接任務，不用按）。主動怪提醒、記點提醒、只有哪一支要做都直接寫在列上；〔說明〕只是看、不存檔
+function runBoxHtml(ids){
+  var h='<div class="runbox"><p class="runhead">先順路做（不用按）</p>',i,j,id,s,e,gt,sp,open,ag;
+  if(ui.where&&ui.where.cur===ids[0])h+=whereSayHtml(ui.where);
+  for(i=0;i<ids.length;i++){
+    id=ids[i];s=findStep(id).s;e=esc(id);gt=stepGoalT(s,true);sp=splitNotes(stepNotes(s,true));open=!!ui.runOpen[id];ag=stepAggroText(id);
+    h+='<div class="runrow" data-run="'+e+'"><p class="rungoal"><span class="runno">'+(i<20?String.fromCharCode(0x2460+i):(i+1)+'.')+'</span>'+fmt(gt.goal||gt.t)+chainTagHtml(id)+diffTagHtml(s)+(isOptStep(s)?' <span class="xtag">加做</span>':'')+'</p>';
+    if(ag)h+='<p class="mobwarn">'+esc(ag)+'</p>';   // 先看到警告再複製指令
+    h+=onlyRoleHtml(s)+memoWarnHtml(s);
+    for(j=0;s.cmds&&j<s.cmds.length;j++)h+=cmdHtml(s.cmds[j],s,true);
+    h+='<div class="secrow">'+mapMiniHtml(id)+'<button type="button" class="btn mini" data-act="runmore" data-id="'+e+'" data-blk="runOpen|'+e+'" data-lo="收起說明" data-lc="說明" aria-expanded="'+open+'" aria-controls="run-'+e+'">'+(open?'收起說明':'說明')+'</button>'
+      +'<button type="button" class="btn mini" data-act="skipall" data-id="'+e+'">'+TXT25.skipBtn+'</button></div>'
+      +'<div class="runmore" id="run-'+e+'"'+(open?'':' hidden')+'>'+triHtml(s)+knowHtml(s)+notesBlock(sp.keep,'',s.mats)+qtxHtml(id,'h')+'</div></div>';
+  }
+  return h+'</div>';
 }
 // ---- 每張卡固定三行：去哪／做什麼／怎樣算做完（欄位 go、act、fin；沒有依據的由程式補固定句，不編）
 var FIN_ARRIVE='到了就算';
@@ -6583,7 +6617,7 @@ function ptSpot(id,idx){
 // 多點步驟的點按鈕（在這裡找到／已採集／已處理）：只有「現在這一步」才把位置記到那個點（by:'done'、s＝這一步）；其他步驟的補記不動位置
 function atOnPt(id,idx){
   var sp;
-  if(curStepId()!==id)return;
+  if(mainStepId()!==id)return;   // 批 36：併步時大卡是後面那一步，記點一樣移位置
   sp=ptSpot(id,idx);
   if(sp)P.at=spotAt(sp,'done',id);
 }
@@ -6625,6 +6659,33 @@ function spotAt(sp,by,s){
   return o;
 }
 function curStepId(){return firstUndone(allVisibleSteps(),P.done);}
+// ---- 批 36（2026-12-26）：進階版併步（K.cardFull 沒有＝進階版）。順路步＝走過去、接了就算的步驟，併進下一張要動手的大卡
+// PASS_IDS 來源：每日引導_進階版併步_計畫_36 第 2 節（finKind 認不出、但內容只是接任務或走路的步驟）
+var PASS_IDS=['1-1a','1-7a','1-7b','2-7d','2-13','2-11a','2-11b','2-11e','2-17b','3-10b','4-1a','4-2b','4-3a'];
+function passStep(s){
+  var k;
+  if(!s||s.once||s.subs||stepPts(s)||s.id==='8-0'||holdF(s))return false;   // holdF：先不交那天這一步要打到夠，是要動手的步驟
+  k=finKind(s);
+  return k==='arrive'||k==='accept'||PASS_IDS.indexOf(s.id)>=0;
+}
+// 這一步後面緊接的抽籤還沒選完（接了任務才看得到抽到誰）：不能跨過去
+function choiceAfterOpen(id){var ch=TC();return choiceFlow(id).after.some(function(k){return choiceUnresolved(k,ch);});}
+// rows＝併在大卡上面的順路步、main＝大卡那一步。第一次使用版、或現在這一步不是順路步：rows 空、main＝cur
+function flowRun(cur){
+  var f=cur?findStep(cur):null,all,i,id,rows=[],main=null;
+  if(K.cardFull||!f||!passStep(f.s))return {rows:rows,main:cur};
+  all=allVisibleSteps();
+  for(i=0;i<all.length&&all[i].id!==cur;i++);
+  for(;i<all.length;i++){
+    id=all[i].id;
+    if(isDoneRec(P.done[id]))continue;
+    if(rows.length&&stepGate(id).why==='choice'){main=rows.pop();break;}
+    if(!passStep(all[i])||choiceAfterOpen(id)){main=id;break;}
+    rows.push(id);
+  }
+  return {rows:rows,main:main===null?rows.pop():main};
+}
+function mainStepId(){return flowRun(curStepId()).main;}
 // 「修改位置」的選項：剛做完那步的地點／這一步的目的地／鋼都儲存點／選地圖＋輸入座標（pin:true，視窗裡展開）／我不知道
 function atOptions(cur){
   var ord=dayOrder(TC()),i,k=ord.indexOf(cur),opts=[],sp,pv=null,sv=saveSpot(),pf;
@@ -6712,9 +6773,10 @@ function fullRender0(){
     if(!segHas)h=h.slice(0,segStart);   // 批 21-A：一段今天一步都沒有、也沒有收成一行要畫，就整段不畫（連 <section> 都不畫）
   }
   document.getElementById('flow').innerHTML=h;
-  renderHero(all,cur);
+  ui.run=flowRun(cur);   // 批 36：大卡、固定列、頁首講 main；上面的目錄照舊標 cur
+  renderHero(all,ui.run.main);
   renderHuntLine();   // 批 21-A：開始之後大卡下面那一行（沒有打怪組時一直是空的、收起來的）
-  renderTop(all,cur);
+  renderTop(all,ui.run.main);
   renderInfo();
   renderExtra();
 }
@@ -7265,7 +7327,12 @@ function askHtml(){
   h+='</ul><div class="hq-btns">';
   if(n)h+='<button type="button" class="btn primary big" data-act="q_not">帶我做「還沒」的 '+n+' 項</button>';
   else h+='<button type="button" class="btn primary big" data-act="q_done">開始每日行程</button>';
-  return h+'</div></section>';
+  return h+'</div>'+verPickHtml()+'</section>';
+}
+// 批 36：「用哪一種」兩顆鈕（問題畫面、今天開始卡共用；跟最上面的版本鈕是同一個開關 K.cardFull）
+function verPickHtml(){
+  var full=!!K.cardFull;
+  return '<div class="verpick" role="group" aria-label="用哪一種"><span class="small">用哪一種：</span><button type="button" class="ck" data-act="ver" data-v="adv" aria-pressed="'+!full+'">進階（預設）</button><button type="button" class="ck" data-act="ver" data-v="first" aria-pressed="'+full+'">第一次使用</button></div>';
 }
 function setupHeroHtml(i){
   var s=DATA.setup[i],n=DATA.setup.length,j,e=esc(s.id);
@@ -7671,7 +7738,7 @@ function dayCardHtml(){
   h+=(holdD()?'':huntCardHtml())+'<h3 class="dayq">你現在在哪？</h3>'+holdOnLine()+'<div class="hq-btns">'   // 改：批 21-A，打怪任務勾選區（沒有打怪組時是空字串，整張卡逐字不變）
     +'<button type="button" class="btn primary big" data-act="daystart" data-k="save">在鋼都儲存點，開始</button>';
   if(sp)h+='<button type="button" class="btn big" data-act="daystart" data-k="last">還在上次確認的地點（'+esc(atShort(sp.n,sp.m))+'），開始</button>';
-  h+='<button type="button" class="btn big" data-act="daystart" data-k="other">其他位置…</button></div>'+holdStartNote()+(holdD()?huntCardHtml()+holdCardHtml():'')+packLineHtml()+'</section>';   // 改：批 25-B 小批 25B-d，有 DATA.hold 時開始鈕搬到最上面，打怪任務與「今天先不交」排在開始鈕下面、出門前檢查前面
+  h+='<button type="button" class="btn big" data-act="daystart" data-k="other">其他位置…</button></div>'+verPickHtml()+holdStartNote()+(holdD()?huntCardHtml()+holdCardHtml():'')+packLineHtml()+'</section>';   // 改：批 25-B 小批 25B-d，有 DATA.hold 時開始鈕搬到最上面，打怪任務與「今天先不交」排在開始鈕下面、出門前檢查前面
   return h;
 }
 // 今天開始卡最後一行：出門前檢查今天做到哪（每天都是從零開始，勾選每天清掉——礦石、材料每天會用掉）。一項都沒勾＝還沒看；勾了一部分＝還有 N 項沒確認；全勾＝都確認過了
@@ -8275,7 +8342,7 @@ function recordDone(id){
   if(!sg||!f)return;
   var secs=stepActual(stepList(sg.items,TC()),P.times,id,P.start[sg.id],P.paused);
   var est=stepTimeIn(f.s,null,dayOrder(TC()))[0];
-  if(secs!==null&&!ownKey(P.counted,id)&&!P.nocount[id]&&validActual(secs,est)){addHist(K.hist,id,secs);P.counted[id]=secs;saveK();}
+  if(!ui.noHist&&secs!==null&&!ownKey(P.counted,id)&&!P.nocount[id]&&validActual(secs,est)){addHist(K.hist,id,secs);P.counted[id]=secs;saveK();}   // 批 36：併步（一次記好幾步）時不寫耗時紀錄
 }
 // 取消勾選：撤回完成時間，也把當次記進紀錄的那一筆拿掉
 function unrecord(id){
@@ -8464,6 +8531,63 @@ function setRec(id,fn,keep,noMove){
   ubPrune();
   atFollow(cur0,real0,id,noMove);   // 批 23-A1：自動格讓「按之前的現在這一步」起連續變做完時，位置跟著移
   saveP();renderFlow();
+}
+// ---- 批 36：併步的記錄（所有入口共用）
+// 「兩支都做完」那一筆（大卡主按鈕與順路步同一份）。via：'alt'＝記走路版、''＝清掉、不給＝不動
+// keepSkip：順路步用。順路步沒有自己的完成鈕，玩家在那一支按過的跳過（不是自動格）不能被主步那一次按下蓋掉
+function recBoth(id,via,noMove,keepSkip){
+  setRec(id,function(r){
+    var ca=offRole(r);
+    if(ca!=='r'&&!(keepSkip&&r.r===2))r.r=1;
+    if(ca!=='p'&&!(keepSkip&&r.p===2))r.p=1;
+    if(via==='alt')r.via='alt';else if(via==='')delete r.via;
+  },false,noMove);
+}
+// 順路步記的＝那一步自己當大卡、按大主按鈕會記的（記點沒做＝走路版，記 via:'alt'）
+function recRows(ids){var i;for(i=0;i<ids.length;i++)recBoth(ids[i],altSwapped(ids[i],stepGate(ids[i]))?'alt':'',false,true);}
+// 動作作用在大卡那一步（main）上時，要順便記的順路步
+function rowsFor(id){var r=flowRun(curStepId());return r.main===id?r.rows:[];}
+// 先記順路步、再記主步（fn）；一次記兩步以上時都不寫進 K.hist
+function recFlow(rows,fn){
+  ui.noHist=rows.length>0;
+  try{recRows(rows);fn();}finally{ui.noHist=false;}
+}
+function rowsSay(msg,n){return n?msg.replace(/。$/,'')+'；順路的 '+n+' 步也記好了。':msg;}
+// 主步今天不做時：順路步裡「只為了這一步」的上游一起記跳過（沿 needs 往上；今天還有別的沒處理的步驟需要它就留著）。回傳跳過了哪幾步
+function skipUp(id,rows){
+  var out=[],f=findStep(id),u=f&&f.s.needs,all;
+  while(u&&rows.indexOf(u)>=0){
+    all=allVisibleSteps();
+    if(all.some(function(s){return s.needs===u&&!isDoneRec(P.done[s.id]);}))break;
+    setRec(u,recSkip);
+    out.push(u);u=findStep(u).s.needs;
+  }
+  return out;
+}
+function recSkip(r){r.r=2;r.p=2;delete r.by;delete r.ub;delete r.ob;}   // 批 22-A2：玩家整步跳過，不再是 ub 自動的（批 22-B3：也不再是 ob）
+// 進階版停在「接了任務才看得到抽到誰」的那一步時回 flowRun 的結果（抽籤選完要一起記）；否則 null。要在改答案之前呼叫
+function pickAuto(){
+  var r;
+  if(K.cardFull)return null;
+  r=flowRun(curStepId());
+  if(!r.main||!passStep(findStep(r.main).s)||!choiceAfterOpen(r.main))return null;
+  return r;
+}
+// 抽籤選完了：順路步＋停著的那一步一起記。回傳提示要接在後面的字（沒記就是空字串）
+function pickDone(a){
+  var nm;
+  if(!a||choiceAfterOpen(a.main)||stepGate(a.main).why!=='')return '';
+  nm=stepNm(findStep(a.main).s);
+  recFlow(a.rows,function(){recRows([a.main]);});
+  return rowsSay('「'+nm+'」也記好了。',a.rows.length);
+}
+// 「兩支抽到一樣」收回單列、沒有答案要改、但這樣就算選完了：只記步驟（可撤銷）。回傳 false＝沒有要記的
+function splitClosed(key){
+  var a=pickAuto(),say='';
+  ui.split2[key]=false;
+  if(!a||choiceAfterOpen(a.main))return false;
+  recordAct('抽籤：'+DATA.choices[key].t.replace(/[？：:?]/g,'')+'（兩支抽到一樣）',function(){return say;},function(){say=pickDone(a);});
+  return true;
 }
 // 有小項的步驟（2-11）：整步的紀錄由小項推出來——每一支「今天有的小項都記了」才算那一支處理完；
 // 該支有任何一項領到＝1，全部都是跳過（或今天都沒有）＝2；還有沒記的＝0。今天跳過的整步不動
@@ -8849,8 +8973,9 @@ function applyPick(key,val,viaAsk){
     o=DATA.choices[key].opts;
     for(i=0;i<o.length;i++){if(o[i].v===val)lab=o[i].l;}
   }
+  var au=pickAuto(),aum='';   // 批 36：進階版停在這一題前面的步驟，選完一起記（同一次撤銷）
   recordAct(viaAsk?'抽籤改成：'+lab:(lab?'抽籤：'+tn+'＝'+lab:'抽籤：清除'+tn),
-    function(){return (viaAsk?'已改成：'+lab+'。':(lab?'已記錄：'+tn+'＝'+lab+'。':'已清除：'+tn+'。'))+c2ChangeNote(b4);},   // 批 9 B5：後面補「哪幾步現在只有誰要做／誰也要做」
+    function(){return (viaAsk?'已改成：'+lab+'。':(lab?'已記錄：'+tn+'＝'+lab+'。':'已清除：'+tn+'。'))+c2ChangeNote(b4)+aum;},   // 批 9 B5：後面補「哪幾步現在只有誰要做／誰也要做」
     function(){
       var imp=choiceImpact(key,val),j;
       for(j=0;j<imp.length;j++)clearRec(imp[j]);
@@ -8862,6 +8987,7 @@ function applyPick(key,val,viaAsk){
       ui.pickAsk=null;
       dropDepAnswers();
       syncC2();saveP();renderFlow();
+      aum=pickDone(au);
     });
 }
 // 換答案或重新選擇：有已經記過的步驟會因此不再出現，先問；沒有就直接改
@@ -8921,13 +9047,11 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     var skn=[],ski;   // 批 13-4：2-11 這次會記成跳過的小項（領不到的），提示照實寫
     if(fa.s.subs){for(ski=0;ski<fa.s.subs.length;ski++){if(subGiveSkipped(fa.s.subs[ski],P.done,'r')||subGiveSkipped(fa.s.subs[ski],P.done,'p'))skn.push(fa.s.subs[ski].nm||fa.s.subs[ski].t);}}
     if(skn.length)amsg='已記錄：能領的都領了；領不到的記成跳過：'+skn.join('、')+'（'+anm+'）。';
-    recordAct(anm+'：'+alab,amsg,function(){
-      if(fa.s.subs)setSubAll(id);
-      else setRec(id,function(r){
-        var ca=offRole(r);   // 另一支今天沒有這項（抽籤不同 c2，或上游被它跳過 ub）的那一格不動
-        if(ca!=='r')r.r=1;
-        if(ca!=='p')r.p=1;
-        delete r.via;   // 批 11：按主按鈕完成＝不是走備用做法到的（萬一紀錄還留著之前第二顆鈕的 via）
+    var arw=rowsFor(id);   // 批 36
+    recordAct(anm+'：'+alab,rowsSay(amsg,arw.length),function(){
+      recFlow(arw,function(){
+        if(fa.s.subs)setSubAll(id);
+        else recBoth(id,'');   // 另一支今天沒有這項（抽籤不同 c2，或上游被它跳過 ub）的那一格不動；批 11：按主按鈕完成＝清掉之前第二顆鈕的 via
       });
     });
     if(inHero)scrollToHero();
@@ -8940,9 +9064,9 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     if(choiceBlocked(id))return;
     if(isRealDone(P.done[id])){toast(MSG_RECORDED);return;}
     // 批 11：alt.walk（目前沒有步驟用；FAKE 測試用）：紀錄加 via:'alt'（不算礦石）、位置記在備用路線終點（stepEndSpot 看 via）；沒有 walk 的 alt（1-8b）照舊不動位置
-    var alnm=stepNm(alf.s),alw=!!alf.s.alt.walk;
-    recordAct(alnm+'：'+alf.s.alt.say,'已記錄：'+alf.s.alt.say+'（'+alnm+'）。',function(){
-      setRec(id,function(r){var ca=offRole(r);if(ca!=='r')r.r=1;if(ca!=='p')r.p=1;if(alw)r.via='alt';},false,!alw);
+    var alnm=stepNm(alf.s),alw=!!alf.s.alt.walk,lrw=rowsFor(id);
+    recordAct(alnm+'：'+alf.s.alt.say,rowsSay('已記錄：'+alf.s.alt.say+'（'+alnm+'）。',lrw.length),function(){
+      recFlow(lrw,function(){recBoth(id,alw?'alt':undefined,!alw);});
     });
     if(inHero)scrollToHero();
   }else if(act==='altview'){
@@ -8954,18 +9078,21 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     if(isSkipRec(P.done[id])){toast(MSG_RECORDED);return;}
     var skf=findStep(id),sknm=skf?stepNm(skf.s):id;
     // 批 11-6：連帶跳過的下游步驟（needs＝這一步、剛被自動標成跳過）要在提示裡列出來
+    var skr=rowsFor(id),sku=[];   // 批 36：跳過主步時，只為了它的順路上游一起跳過
     recordAct(sknm+'：'+TXT25.skipBtn,function(){
-      var dn=autoSkippedBy(id,P.done),l=[],q;
+      var dn=sku.map(function(u){return findStep(u).s;}).concat(autoSkippedBy(id,P.done)),l=[],q;
       for(q=0;q<dn.length;q++)l.push(stepNm(dn[q])+'（'+dn[q].id+'）');
       return '已記錄：'+TXT25.skipBtn+'（'+sknm+'）'+(l.length?'；'+l.join('、')+'也一起跳過':'')+'。';
     },function(){
-      setRec(id,function(r){r.r=2;r.p=2;delete r.by;delete r.ub;delete r.ob;});   // 批 22-A2：玩家整步跳過，不再是 ub 自動的（批 22-B3：也不再是 ob）
+      setRec(id,recSkip);
+      sku=skipUp(id,skr);
     });
     if(inHero)scrollToHero();
   }else if(act==='role'){
     var rb=isDoneRec(P.done[id]),rwho=a.getAttribute('data-who'),rv=parseInt(a.getAttribute('data-v'),10),rk=a.getAttribute('data-k'),rsay=roleSay(id,rwho,rv,rk);
     if((rv===1||rv===2)&&choiceBlocked(id))return;   // 設回 0（未做）不擋
-    recordAct(rsay.say,'已記錄：'+rsay.txt+'（'+rsay.nm+'）。',function(){setRole(id,rwho,rv,rk);});
+    var orw=(inHero&&rv===1)?rowsFor(id):[];   // 批 36：大卡／固定列上對主步記「做了」，順路步一起記
+    recordAct(rsay.say,rowsSay('已記錄：'+rsay.txt+'（'+rsay.nm+'）。',orw.length),function(){recFlow(orw,function(){setRole(id,rwho,rv,rk);});});
     if(!rb&&isDoneRec(P.done[id])&&inHero)scrollToHero();
   }else if(act==='obset'){
     // 批 22-B3（題 2）：〔流氓以前做過了〕〔祭司以前做過了〕。記錄類動作，走 recordAct（applyOb）；太晚時先問（ui.obAsk）
@@ -9109,14 +9236,15 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     ui.ptConfirm=null;
     if(pdd.indexOf(pdi)>=0){toast(MSG_RECORDED);return;}
     // 批 9 A7：最後一個還沒處理的點、而且是現在這一步：記點的同時完成整步（只存一份撤銷快照）；補記舊步驟時只記點
-    var pdlast=(pdp.length-pdd.length===1&&curStepId()===id);
+    var pdlast=(pdp.length-pdd.length===1&&mainStepId()===id);
     if(pdlast&&choiceBlocked(id))return;
-    recordAct(pdt.say(pdi+1),pdlast?'已記錄：'+pdt.say(pdi+1)+'，'+roleLabel(pdf.s,id)+'。':'已記錄：'+pdt.say(pdi+1)+'。',function(){
+    var prw=pdlast?rowsFor(id):[];   // 批 36
+    recordAct(pdt.say(pdi+1),pdlast?rowsSay('已記錄：'+pdt.say(pdi+1)+'，'+roleLabel(pdf.s,id)+'。',prw.length):'已記錄：'+pdt.say(pdi+1)+'。',function(){
       if(!P.ptDone[id])P.ptDone[id]=[];
       P.ptDone[id].push(pdi);
       delete ui.ptView[id];
       if(pdlast){
-        setRec(id,function(r){var ca=offRole(r);if(ca!=='r')r.r=1;if(ca!=='p')r.p=1;});   // 位置由 atOnDone 記到最後那一點（stepEndSpot）
+        recFlow(prw,function(){recBoth(id);});   // 位置由 atOnDone 記到最後那一點（stepEndSpot）
       }else{atOnPt(id,pdi);saveP();renderFlow();}
     });
     if(pdlast&&inHero)scrollToHero();
@@ -9138,6 +9266,10 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
       if(ownKey(P.counted,id)&&typeof P.counted[id]==='number'){removeHist(K.hist,id,P.counted[id]);delete P.counted[id];saveK();}
       P.nocount[id]=true;saveP();renderFlow();
     });
+  }else if(act==='ver'){
+    setVer(a.getAttribute('data-v')==='first');   // 批 36 看：換版本（顯示偏好，不改進度、不進撤銷）
+  }else if(act==='runmore'){
+    toggleBlock(a,'runOpen',id);   // 批 36 看：順路步那一列的〔說明〕
   }else if(act==='fullopen'){
     toggleFull(id);   // 批 35 看：大卡「展開這一步的說明／收起說明」
   }else if(act==='actopen'){
@@ -9170,36 +9302,38 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     // 兩支抽到一樣：收回單列；祭司另選過的答案清掉（可撤銷）。祭司沒另選過就只是收起
     var sk2=a.getAttribute('data-key');
     if(P.choices2[sk2]){
-      var s2b=c2Snapshot(),s2n=DATA.choices[sk2].t.replace(/[？：:?]/g,'');
+      var s2b=c2Snapshot(),s2n=DATA.choices[sk2].t.replace(/[？：:?]/g,'');   // 批 36：有祭司答案＝這題早就選完，不會有要自動記的步驟
       recordAct('抽籤：'+s2n+'（兩支抽到一樣）',function(){return '已記錄：兩支抽到一樣（'+s2n+'）。'+c2ChangeNote(s2b);},function(){
         delete P.choices2[sk2];ui.split2[sk2]=false;
         dropDepAnswers();
         syncC2();saveP();renderFlow();
       });
-    }else{ui.split2[sk2]=false;fullRender();}
+    }else if(!splitClosed(sk2))fullRender();
   }else if(act==='pick2'){
     var key2=a.getAttribute('data-key'),val2=a.getAttribute('data-val');
     if(DATA.choices[key2]&&DATA.choices[key2].one)return;   // 批 14：兩支只問一次的題（要不要送便當）沒有「祭司另選」
     if(!P.choices[key2]){toast('先選流氓抽到的，再選祭司抽到的。');return;}
     // 祭司選了跟流氓一樣的答案、而且之前沒另選過：就是兩支一樣，沒有東西要存，收回兩列
-    if(val2===P.choices[key2]&&!P.choices2[key2]){ui.split2[key2]=false;fullRender();toast('兩支抽到一樣，不用另外選。');return;}
-    var p2n=DATA.choices[key2].t.replace(/[？：:?]/g,''),p2l='',p2i,p2o=DATA.choices[key2].opts,p2b=c2Snapshot();
+    if(val2===P.choices[key2]&&!P.choices2[key2]){if(!splitClosed(key2)){fullRender();toast('兩支抽到一樣，不用另外選。');}return;}
+    var p2n=DATA.choices[key2].t.replace(/[？：:?]/g,''),p2l='',p2i,p2o=DATA.choices[key2].opts,p2b=c2Snapshot(),p2a=pickAuto(),p2m='';
     for(p2i=0;p2i<p2o.length;p2i++){if(p2o[p2i].v===val2)p2l=p2o[p2i].l;}
-    recordAct('抽籤：'+p2n+'（祭司）＝'+p2l,function(){return '已記錄：'+p2n+'（祭司）＝'+p2l+'。'+c2ChangeNote(p2b);},function(){
+    recordAct('抽籤：'+p2n+'（祭司）＝'+p2l,function(){return '已記錄：'+p2n+'（祭司）＝'+p2l+'。'+c2ChangeNote(p2b)+p2m;},function(){
       if(val2===P.choices[key2]){delete P.choices2[key2];ui.split2[key2]=false;}else P.choices2[key2]=val2;
       dropDepAnswers();
       syncC2();saveP();renderFlow();
+      p2m=pickDone(p2a);   // 批 36
     });
   }else if(act==='dog'){
     // 「在這裡找到」：記錄小狗在哪一點，位置記到那個點；不切換（已記同一點就不變，要改按撤銷）
     // 批 9 A6：現在這一步還沒完成時，記點的同時完成整步（兩支都找到），只存一份撤銷快照；已完成後改按別的點只改記在哪
     var ix=parseInt(a.getAttribute('data-idx'),10),did=a.getAttribute('data-id')||'1-3',dwas=isRealDone(P.done[did]);
     if(P.dog===ix&&dwas){toast(MSG_RECORDED);return;}
-    var dfin=(!dwas&&curStepId()===did);
+    var dfin=(!dwas&&mainStepId()===did);
     if(dfin&&choiceBlocked(did))return;
-    recordAct('第 '+(ix+1)+' 點找到小狗','已記錄：小狗在第 '+(ix+1)+' 點'+(dfin?'，'+(oneRoleName(did)||'兩支都')+'找到小狗了。':'。'),function(){
+    var drw=dfin?rowsFor(did):[];   // 批 36
+    recordAct('第 '+(ix+1)+' 點找到小狗',rowsSay('已記錄：小狗在第 '+(ix+1)+' 點'+(dfin?'，'+(oneRoleName(did)||'兩支都')+'找到小狗了。':'。'),drw.length),function(){
       P.dog=ix;
-      if(dfin){setRec(did,function(r){var ca=offRole(r);if(ca!=='r')r.r=1;if(ca!=='p')r.p=1;});}   // 位置由 atOnDone 記到那個點（stepEndSpot 讀 P.dog）
+      if(dfin){recFlow(drw,function(){recBoth(did);});}   // 位置由 atOnDone 記到那個點（stepEndSpot 讀 P.dog）
       else{atOnPt('1-3',ix);saveP();renderFlow();}
     });
     if(dfin&&inHero)scrollToHero();
@@ -9675,13 +9809,16 @@ document.getElementById('tagBtn').addEventListener('click',function(){
 function applyBrief(){
   var root=document.documentElement,full=!!K.cardFull;
   if(full)root.removeAttribute('data-brief');else root.setAttribute('data-brief','on');
-  var b=document.getElementById('briefBtn');if(b)b.textContent='步驟卡片：'+(full?'完整':'精簡');
+  var b=document.getElementById('briefBtn');if(b)b.textContent='版本：'+(full?'第一次使用':'進階');
+}
+// 批 36：換版本（第一次使用＝卡片完整、一步一按；進階＝卡片精簡、併步）。只換看法：整頁重畫、不改 P
+function setVer(full){
+  if(full===!!K.cardFull)return;
+  if(full)K.cardFull=true;else delete K.cardFull;
+  saveK();applyBrief();fullRender();toast(full?'改成第一次使用版：一步一步帶你按':'改成進階版：接任務、走路不用另外按');
 }
 document.getElementById('briefBtn').addEventListener('click',function(){
-  syncPress(function(){
-    if(K.cardFull)delete K.cardFull;else K.cardFull=true;
-    saveK();applyBrief();drawHeroMap();toast(K.cardFull?'步驟卡片改成完整':'步驟卡片改成精簡');
-  });
+  syncPress(function(){setVer(!K.cardFull);});
 });
 
 // ---------------- 地圖彈窗 ----------------
