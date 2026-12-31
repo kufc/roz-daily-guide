@@ -390,6 +390,10 @@ dialog.mp::backdrop{background:rgba(0,0,0,.55)}
 /* 第一畫面：現在這一步 */
 [hidden]{display:none!important}
 #hero{scroll-margin-top:calc(var(--sticky-h,96px) + 8px);outline:none}
+/* 大卡算好之前先佔滿一個畫面：下面的收合區不會先露出來、再被大卡推走（開頁跳動） */
+#hero:empty{min-height:100vh}
+/* 「檢查用品」會捲到這一列，要讓開固定列 */
+#packPanel>summary{scroll-margin-top:calc(var(--sticky-h,96px) + 8px)}
 .hero-lab{font-size:15px;font-weight:800;color:var(--accent);margin:14px 0 4px;letter-spacing:.04em}
 .hero-now{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 4px}
 .hero-now .nowEta{font-weight:700;color:var(--muted)}
@@ -532,6 +536,7 @@ dialog.hd::backdrop{background:rgba(0,0,0,.55)}
 .hcell .hchk{margin:0 0 6px}
 .hst{font-weight:700;margin:4px 0}
 .hcell.hpre{border:2px solid var(--chain);background:var(--chain-soft)}
+.hcell.hpre[tabindex="-1"]{outline:none}
 .hcell.hpre .hst{color:var(--chain);font-weight:800}
 p.hprehint{margin:6px 0 0;padding:6px 10px;border-left:4px solid var(--chain);background:var(--chain-soft);border-radius:8px;font-size:16px;font-weight:800;color:var(--chain)}
 .hline{margin:8px 0;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface2)}
@@ -4657,6 +4662,7 @@ function actBarHSync(){
     var ab=document.getElementById('actBar');
     if(ab&&!ab.hidden&&ab.offsetHeight>0)h=ab.offsetHeight;
     document.documentElement.style.setProperty('--actbar-h',h+'px');
+    if(h>0)ui.barH=h;   // 藏起來時量不到，tabUncover 用上一次的高度
   }catch(e){}
   return h;
 }
@@ -5114,6 +5120,7 @@ function holdPreOpen(){
   renderHuntUi();
   e=(typeof document.querySelector==='function')?document.querySelector('.hcell.hpre'):null;
   if(e&&e.scrollIntoView)e.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});
+  if(e&&e.focus){e.setAttribute('tabindex','-1');e.focus({preventScroll:true});}   // 焦點跟過去；放在整塊上，不放在開關鈕上
 }
 // 批 25-B：最後一趟某一站要走的格數 [n,n]；查不到回 null（畫面寫「這段格數沒算」，不悄悄算成 0）。
 // 上一站＝ord 裡在這一站前面、屬於最後一趟、看得到、不是兩支都今天不做的最近一步的離開點 hn[1]；沒有就（只有 8-2a）從最後一個巢穴 y_nest 算；開門的站（hDoor）記點沒做過就查不到
@@ -5221,12 +5228,14 @@ function undoLineHtml(){
   return h+'</div>';
 }
 function fallbackCopy(text){
-  var ta=document.createElement('textarea');
+  var back=document.activeElement,ta=document.createElement('textarea');
   ta.value=text;ta.setAttribute('readonly','');
   ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
   document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
   var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
-  document.body.removeChild(ta);return ok;
+  document.body.removeChild(ta);
+  if(back&&back!==document.body&&back.focus){try{back.focus({preventScroll:true});}catch(e){}}   // 暫時的輸入框拿掉後，焦點還給原本按的地方
+  return ok;
 }
 function copyText(text,el){
   function done(ok){
@@ -6745,7 +6754,55 @@ function renderFlow(){ui.nRender=(ui.nRender|0)+1;fullRender();}
 // 批 25-B：這一次畫面內「白天最後一步」「日況」「哪一區有站」只算一次；畫到一半丟錯也一定在結束時清掉（不然丟錯那一刻的值會殘留到下一次判斷）
 function fullRender(){
   ui.holdEndOn=true;ui.holdEndC=null;ui.holdDsC=undefined;ui.holdVisC=null;
-  try{fullRender0();}finally{ui.holdEndOn=false;ui.holdEndC=null;ui.holdDsC=undefined;ui.holdVisC=null;}
+  try{keepFocus(fullRender0);}finally{ui.holdEndOn=false;ui.holdEndC=null;ui.holdDsC=undefined;ui.holdVisC=null;}
+}
+// 重畫常把正在用的那顆鈕換掉，焦點掉到 body（鍵盤玩家被丟回頁首）：做完 fn 之後在原本那一區找替身。只管按鈕類，輸入框不碰
+var KF_SEL='button,summary,[role="button"]';
+function kfShown(el){
+  if(!el.isConnected||el.disabled)return false;
+  if(el.checkVisibility)return el.checkVisibility({visibilityProperty:true,checkVisibilityCSS:true});
+  return el.getClientRects().length>0;
+}
+function kfList(box){return Array.prototype.filter.call(box.querySelectorAll(KF_SEL),kfShown);}
+// 替身只准同一顆：data-* 只有這幾個可以不一樣（換點、切換鈕的值與字）。接到別一步的記錄鈕，再按一下 Enter 就多記一步
+var KF_FREE={idx:1,v:1,lo:1,lc:1,dir:1};
+function kfData(el,all){return JSON.stringify(Object.keys(el.dataset).filter(function(k){return all||!KF_FREE[k];}).sort().map(function(k){return [k,el.dataset[k]];}));}
+function kfTry(el){
+  if(!el||!kfShown(el))return false;
+  el.focus({preventScroll:true});
+  return document.activeElement===el;
+}
+// 同一個動作、同一個對象的鈕；data-* 全同的優先（data.all＝全部，data.core＝不含 KF_FREE）
+function kfSame(list,act,data){
+  if(!act)return null;
+  var same=list.filter(function(e){return e.getAttribute('data-act')===act&&kfData(e)===data.core;});
+  return same.filter(function(e){return kfData(e,true)===data.all;})[0]||same[0]||null;
+}
+function kfBack(id,act,data,from){
+  var i,box,hero,pn;
+  if(id&&kfTry(document.getElementById(id)))return;
+  for(i=0;i<from.regs.length;i++){   // 由近到遠
+    box=document.getElementById(from.regs[i]);
+    if(box&&kfTry(kfSame(kfList(box),act,data)))return;
+  }
+  if(from.dlg&&from.dlg.open){kfTry(kfList(from.dlg)[0]);return;}   // 視窗開著：只留在視窗裡（第一顆是關閉鈕）
+  hero=document.getElementById('hero');
+  if(from.inHero){if(hero&&kfTry(kfSame(kfList(hero),act,data)))return;}   // 固定列藏起來：大卡裡同一顆
+  else{pn=from.panel&&document.getElementById(from.panel);if(pn&&kfTry(pn.querySelector('summary')))return;}   // 找不到：回到所在那一區的標題
+  if(hero)hero.focus({preventScroll:true});
+}
+function keepFocus(fn){
+  if(!realDom())return fn();
+  var a=document.activeElement,from,p,id,act,data,r;
+  if(!a||!a.matches||!a.matches(KF_SEL))return fn();
+  p=a.closest('details.panel');
+  from={regs:[],inHero:!!a.closest('#hero,#actBar'),panel:p?p.id:'',dlg:a.closest('dialog')};
+  for(p=a.parentElement;p&&p!==document.body;p=p.parentElement){if(p.id)from.regs.push(p.id);}
+  id=a.id;act=a.getAttribute('data-act');data={core:kfData(a),all:kfData(a,true)};
+  r=fn();
+  // 藏起來的鈕，瀏覽器要等下一次繪製才把焦點移到 body，所以兩種都算掉了
+  if(document.activeElement===document.body||(document.activeElement===a&&!kfShown(a)))kfBack(id,act,data,from);
+  return r;
 }
 function fullRender0(){
   DYN.dogSeen=P.dogSeen;   // 找小狗的時間估計跟著「這點找過」更新（見 dogCells）
@@ -7840,7 +7897,7 @@ function watchChecks(){
       ui.io=new IntersectionObserver(function(es){
         var last=es[es.length-1];
         ui.barSeen=!!(last&&last.isIntersecting);
-        updateActBar();
+        keepFocus(updateActBar);   // 固定列藏起來時，裡面的焦點要接到大卡的鈕
       },{rootMargin:'0px 0px -84px 0px'});
     }
     ui.io.observe(t);
@@ -7862,22 +7919,26 @@ function lastActHtml(cur){
   return '<p class="lastact">上一步實際花了'+esc(fmtRange(secs,secs))+'（估 '+esc(fmtBare(r[0],r[1]))+'） <button type="button" class="btn mini" data-act="nocount" data-id="'+esc(prev.id)+'">不採用這次耗時</button></p>';
 }
 // 「行程總覽」（2026-11-21 批 4）：每段今天幾步、會遇到哪些標籤（各幾步）、估計時間；下面是三段與合計的最快／最慢
-function renderInfo(){
+function renderInfo(opening){   // opening＝使用者正按標題要打開
   var el=document.getElementById('infoBody'),i,k,r,t,h,sg,st,tg,rg,none={};   // 批 21-A：none＝今天一步都沒有的段（兩張表都不列）
   if(!el)return;
+  // 整份很費時（每段要跑所有抽籤組合），收合著就先只放固定的那幾列（頁內搜尋找得到），打開時再算（見 infoPanel 的 toggle）
+  var pn=realDom()&&document.getElementById('infoPanel'),rs={};   // rs＝每段的時間，兩張表共用
+  ui.infoDue=!opening&&!!(pn&&!pn.open);
+  if(ui.infoDue){el.innerHTML=renderRows(DATA.info);return;}
   h='<table class="ttab"><thead><tr><th>這一段</th><th>今天步數</th><th>會遇到</th><th>估計時間</th></tr></thead><tbody>';
   for(i=0;i<DATA.segments.length;i++){
     sg=DATA.segments[i];st=segTags(sg.id,TC(),mdMaps(),K.aggro);tg=[];
     if(st.steps[1]===0){none[sg.id]=true;continue;}
     for(k=0;k<STEP_TAGS.length;k++){rg=st.tags[STEP_TAGS[k]];if(rg&&rg[1]>0)tg.push(STEP_TAGS[k]+' '+rangeNum(rg)+' 步');}
-    r=segTime(sg.id,TC(),K.hist);
+    r=rs[sg.id]=segTime(sg.id,TC(),K.hist);
     h+='<tr><th>'+esc(sg.name)+'</th><td>'+esc(rangeNum(st.steps))+' 步</td><td class="l">'+(tg.length?esc(tg.join('、')):'沒有特別標籤')+'</td><td>'+esc(fmtRange(r[0],r[1]))+holdInfoNote(sg.id)+'</td></tr>';
   }
   h+='</tbody></table>';
   h+='<table class="ttab"><thead><tr><th></th><th>估計最少</th><th>估計最多</th></tr></thead><tbody>';
   for(i=0;i<DATA.segments.length;i++){
     if(none[DATA.segments[i].id])continue;
-    r=segTime(DATA.segments[i].id,TC(),K.hist);
+    r=rs[DATA.segments[i].id];
     h+='<tr><th>'+esc(DATA.segments[i].name)+'</th><td>'+esc(fmtRange(r[0],r[0]))+'</td><td>'+esc(fmtRange(r[1],r[1]))+holdInfoNote(DATA.segments[i].id)+'</td></tr>';
   }
   t=remainTime({},TC(),K.hist);
@@ -7957,6 +8018,17 @@ function syncStickyH(){
     if(hh>0)document.documentElement.style.setProperty('--sticky-h',hh+'px');
   }catch(e){}
 }
+// Tab 走到的東西被固定列蓋住時捲出來（瀏覽器覺得它已經在畫面裡就不會捲，光靠 scroll-margin 沒有用）
+function tabUncover(){
+  var a=document.activeElement,tb=document.getElementById('topBar'),r,t,lo,hi,d=0;
+  if(!a||!a.closest||!a.closest('main')||!tb)return;
+  r=a.getBoundingClientRect();t=tb.getBoundingClientRect();
+  lo=t.top<=0?t.bottom+8:0;   // 頂部那列黏住了才會蓋到
+  hi=window.innerHeight-(ui.bar?(ui.barH||90):0)-8;   // 固定動作列現在藏著，捲完也可能冒出來，先讓開
+  if(r.top<lo)d=r.top-lo;else if(r.bottom>hi&&r.height<=hi-lo)d=r.bottom-hi;
+  if(d)window.scrollBy({top:d,behavior:'instant'});
+}
+document.addEventListener('keyup',function(e){if(e.key==='Tab')tabUncover();});
 function renderRows(rows){
   var h='<ul class="rows">';
   for(var i=0;i<rows.length;i++){
@@ -9198,6 +9270,7 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     toggleBlock(a,'','repDoneOpen');if(!realDom())renderReportFields();   // 批 23-A2 看：展開／收起每日回報的「已經確認的」那一塊（真瀏覽器由 toggleBlock 切 hidden；假 DOM 只重畫 #hero／#flow，回報表自己重畫）；不進撤銷、不寫存檔
   }else if(act==='undo'){
     undoLast();
+    if(inHero)scrollToHero();   // 撤銷後大卡換回前一步、高度不同，不捲回去會在畫面上方外面
   }else if(act==='undoall'){
     toggleBlock(a,'','undoAll');
   }else if(act==='editrec'){
@@ -9217,7 +9290,13 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
   }else if(act==='packopen'){
     // 檢查用品／查看出門前檢查：打開「出門前檢查」面板並捲過去（看）
     var ppn=document.getElementById('packPanel');
-    if(ppn){ppn.open=true;if(ppn.scrollIntoView)ppn.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});}
+    if(ppn){
+      ppn.open=true;
+      // 捲到標題列（它有讓開固定列的 scroll-margin），焦點也放在那裡，接著按 Tab 就在清單裡
+      var pps=ppn.querySelector?ppn.querySelector('summary'):null,ppt=pps||ppn;
+      if(ppt.scrollIntoView)ppt.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+      if(pps&&pps.focus)pps.focus({preventScroll:true});
+    }
   }else if(act==='packmore'){
     toggleBlock(a,'packOpen',a.getAttribute('data-key'));
   }else if(act==='dogseen'){
@@ -9430,6 +9509,7 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
     var pzf=findStep(id),pznm=pzf?stepNm(pzf.s):id;
     if(P.pause)return;
     recordAct(pznm+'：暫停','已暫停。休息完回來，按「繼續這一步」。',function(){P.pause=Date.now();saveP();renderFlow();});
+    if(inHero)scrollToHero();   // 「已暫停」那張卡比原本短，不捲回去會整張在畫面上方外面
   }else if(act==='resume'||act==='backtown'){
     // 繼續這一步／我已回城（＝繼續，再把位置改成鋼都儲存點）：暫停掉的秒數記進 P.paused[這一步]，清掉暫停，更新最後動作時間
     var rsf=findStep(id),rsnm=rsf?stepNm(rsf.s):id,rsbt=(act==='backtown'),rssp=rsbt?saveSpot():null,rsat=rsbt?(rssp?spotAt(rssp,'user',null):{k:'unk',by:'user'}):null;
@@ -9481,7 +9561,7 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
       clearTimeout(rsTimer);ui.rsArm=null;doReset(rk);closeReset();
     }else{
       ui.rsArm=rk;renderResetDlg();focusId('rs-'+rk);
-      clearTimeout(rsTimer);rsTimer=setTimeout(function(){ui.rsArm=null;renderResetDlg();},5000);
+      clearTimeout(rsTimer);rsTimer=setTimeout(function(){ui.rsArm=null;keepFocus(renderResetDlg);},5000);
     }
   }else if(act==='restoreday'){
     restoreDay();
@@ -9496,8 +9576,10 @@ function clickMain(e){   // 批 22-B4：原本直接掛在 document 的 click �
 }
 document.addEventListener('click',function(e){
   var t=e.target,a=(t&&t.closest)?t.closest('[data-act]'):null;
-  if(!a){clickMain(e);return;}   // 複製指令（不帶 data-act）不檢查
-  syncPress(function(){clickMain(e);});   // 批 22-B4：任何 data-act 鈕按下去之前，先看存檔有沒有被別的分頁改過
+  keepFocus(function(){
+    if(!a){clickMain(e);return;}   // 複製指令（不帶 data-act）不檢查
+    syncPress(function(){clickMain(e);});   // 批 22-B4：任何 data-act 鈕按下去之前，先看存檔有沒有被別的分頁改過
+  });
 });
 document.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.isComposing&&e.target&&(e.target.id==='lvR'||e.target.id==='lvP')){e.preventDefault();syncPress(function(){applyLvUi();});return;}   // 批 16：兩格裡按 Enter＝按〔用這個等級〕（批 23-B3：改呼叫 applyLvUi）
@@ -9696,6 +9778,8 @@ document.getElementById('setupShow').addEventListener('click',function(){
 });
 document.getElementById('helpBtn').addEventListener('click',function(){openHelp(K.tourSeen?'help':'tour');});   // 批 32-B：沒看過的人開 3 張導覽卡，看過的人開完整說明
 try{window.addEventListener('resize',syncStickyH);window.addEventListener('load',syncStickyH);}catch(e){}   // 轉向、換字型、字型載入後固定列的高度會變
+document.getElementById('infoPanel').addEventListener('click',function(){if(!this.open&&ui.infoDue)renderInfo(true);});   // 展開前先算好，才不會先露舊的再被表格推開
+document.getElementById('infoPanel').addEventListener('toggle',function(){if(this.open&&ui.infoDue)renderInfo();});   // 程式設 open（沒有按標題）的情況
 (function(){
   var dlg=document.getElementById('helpDlg');
   dlg.addEventListener('click',function(e){
@@ -9818,7 +9902,16 @@ function setVer(full){
   saveK();applyBrief();fullRender();toast(full?'改成第一次使用版：一步一步帶你按':'改成進階版：接任務、走路不用另外按');
 }
 document.getElementById('briefBtn').addEventListener('click',function(){
+  var b=this,top=b.getBoundingClientRect?b.getBoundingClientRect().top:null;
+  // 上面的大卡換版本後高度不同，捲回差距讓這顆鈕留在原位；瀏覽器自己的捲動定位可能晚一拍，下一格畫面再對一次
+  function keep(){
+    var d=top===null?0:b.getBoundingClientRect().top-top;
+    if(d&&window.scrollBy)window.scrollBy({top:d,behavior:'instant'});
+  }
   syncPress(function(){setVer(!K.cardFull);});
+  b.focus({preventScroll:true});   // 換版本時大卡會搶走焦點，放回這顆鈕
+  keep();
+  if(window.requestAnimationFrame)window.requestAnimationFrame(keep);
 });
 
 // ---------------- 地圖彈窗 ----------------
@@ -10340,11 +10433,24 @@ function drawMap(ts,tgt){
       var old=b.getAttribute('data-old')||b.textContent;b.setAttribute('data-old',old);b.textContent='已複製 ✓';
       setTimeout(function(){b.textContent=old;},1400);
     }
+    refocus(b);
   });
+  // 按完的鈕被重畫掉或變成不能按（翻到底），焦點會掉到視窗外：在視窗內接回
+  function refocus(b){
+    var a=document.activeElement,pick,data;
+    if(!realDom()||!MV||!dlg.open||(a!==document.body&&a!==dlg&&dlg.contains(a)&&kfShown(a)))return;
+    if(b.id&&kfTry(document.getElementById(b.id)))return;
+    pick=function(e){return e.hasAttribute('data-pg')||e.hasAttribute('data-pick');};
+    if(pick(b)){data=kfData(b,true);if(kfTry(kfList(dlg).filter(function(e){return pick(e)&&kfData(e,true)===data;})[0]))return;}
+    if(!kfTry(document.getElementById('mpNext'))&&!kfTry(document.getElementById('mpPrev')))kfTry(document.getElementById('mpClose'));
+  }
   dlg.addEventListener('keydown',function(e){
     if(!MV)return;
+    var was=document.activeElement,b=was&&was.closest?was.closest('button'):null;
     if(e.key==='ArrowLeft')gotoPage(MV.i-1);
     else if(e.key==='ArrowRight')gotoPage(MV.i+1);
+    else return;
+    if(b)refocus(b);   // 翻到底鈕變灰、或路線鈕重畫，焦點會掉出視窗
   });
   dlg.addEventListener('close',function(){if(MV)mapCleanup();});
   var rzT=null;

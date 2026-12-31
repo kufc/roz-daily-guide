@@ -166,6 +166,13 @@ input[type=number]{width:100%}
 .sortrow label{font-weight:800}
 .sortrow select{width:auto;flex:1 1 140px;max-width:260px}
 .status{margin:8px 0 4px;font-weight:800}
+#status{outline:none}
+/* 清單由程式畫出來之前，篩選區以下先隱形（看不見的東西移動不算跳動）；錯誤框、圖片提示、搜尋列照常看得到 */
+main:not(:has(#status:not(:empty))) #filters,main:not(:has(#status:not(:empty))) #filters~*{visibility:hidden}
+/* 再顯示 30 種：別讓瀏覽器跟著那顆鈕往下捲，新卡片要出現在原本的位置 */
+.morerow{overflow-anchor:none}
+/* 點怪物名會捲到這一行，要讓開固定搜尋列 */
+#status{scroll-margin-top:calc(var(--search-h,140px) + 8px)}
 .notes p{margin:2px 0;font-size:16px}
 .empty{padding:14px;border:2px dashed var(--line);border-radius:12px;background:var(--surface)}
 .empty .fact{margin-top:8px}
@@ -336,7 +343,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <label class="fchk"><input type="checkbox" id="expStats"><span>展開能力值</span></label>
   </div>
 
-  <div class="status" id="status" aria-live="polite"></div>
+  <div class="status" id="status" aria-live="polite" tabindex="-1"></div>
   <div class="notes" id="notes"></div>
   <p class="small legend" id="legend">數字旁的小標：「官方圖」＝官方公告的魔物資訊圖；「二手」＝來源網站 rozero.zhaouc.com 或 RagnaPlace 的資料，不是官方的（卡片裡的經驗、掉落、能力值、重生時間也都是二手資料）；「估」＝用原版 RO（不是樂園的那個伺服器）的公開資料照公式算的大約數字，不是官方或遊戲裡查到的，可能不準；「推算」＝用原版 RO 的掉落表推的掉率，不是在樂園查到的。沒有小標的名稱、等級、種族、屬性、體型、地圖來自遊戲檔。</p>
   <div id="empty" class="empty" hidden>
@@ -788,6 +795,7 @@ const MonLogic = (function () {
     });
     updateImgErr();
     handles.forEach(function (h) { if (h.state === 'fail') { h.state = 'idle'; loadFig(h); } });
+    $('status').focus({ preventScroll: true });   // 提示列連同這顆鈕會收起來
   });
 
   // ---- 視窗 ----
@@ -801,7 +809,8 @@ const MonLogic = (function () {
     dlgTitle.append(title);
     dlgBody.replaceChildren();
     build(dlgBody);
-    if (!dlg.open) {
+    if (dlg.open) $('dlgClose').focus();   // 視窗裡換內容：剛按的鈕不見了，焦點放回視窗內
+    else {
       opener = from || document.activeElement;
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }
@@ -1190,7 +1199,7 @@ const MonLogic = (function () {
       if (state.map) {
         const v = el('div', 'viewing');
         v.append(el('span', null, '現在看的是「' + mapLabel(state.map) + '」的掉落（一般掉落＋只在這張圖掉的）'));
-        v.append(btn('看全部掉落', 'tbtn', function () { state.map = null; renderDrops(); }));
+        v.append(btn('看全部掉落', 'tbtn', function () { state.map = null; renderDrops(); const first = dropBox.querySelector('.dtag'); if (first) first.focus({ preventScroll: true }); }));
         dropBox.append(v);
       }
       const list = L.dropsFor(m, state.map);
@@ -1303,6 +1312,8 @@ const MonLogic = (function () {
   moreBtn.addEventListener('click', function () {
     const from = shown; shown += PAGE_N;
     appendCards(from, shown); updateMore();
+    const card = listEl.children[from], first = card && card.querySelector('button');   // 焦點接到第一張新卡片，不跟著鈕掉到最下面
+    if (first) first.focus({ preventScroll: true });
   });
 
   let timer = null, composing = false;
@@ -1316,6 +1327,7 @@ const MonLogic = (function () {
     $('q').value = String(mob.id);
     refresh(true);
     $('status').scrollIntoView({ block: 'start' });
+    $('status').focus({ preventScroll: true });
   }
   const q = $('q');
   q.addEventListener('compositionstart', function () { composing = true; });
@@ -1325,7 +1337,7 @@ const MonLogic = (function () {
   $('qClear').addEventListener('click', function () { q.value = ''; refresh(); q.focus(); });
   $('emptyQClear').addEventListener('click', function () { q.value = ''; refresh(); q.focus(); });
   $('fClear').addEventListener('click', clearFilters);
-  $('emptyFClear').addEventListener('click', clearFilters);
+  $('emptyFClear').addEventListener('click', function () { clearFilters(); $('status').focus({ preventScroll: true }); });   // 「沒結果」那一塊會收起來
   document.querySelectorAll('#filters input').forEach(function (i) { i.addEventListener(i.type === 'number' ? 'input' : 'change', schedule); });
   $('sortKey').addEventListener('change', function () { refresh(true); });
   $('sortDir').addEventListener('click', function () {
@@ -1367,6 +1379,17 @@ const MonLogic = (function () {
   about.append(el('p', 'small', '標「只有來源網站有」的刷怪，是來源網站有寫、遊戲檔沒有的地圖，數量是來源網站的數字。道具名稱與說明來自遊戲檔。'));
 
   refresh();
+  // 固定搜尋列多高 → CSS 變數（字的大小、寬度不同會換行）
+  function syncSearchH() { const h = document.querySelector('.search').offsetHeight; if (h > 0) document.documentElement.style.setProperty('--search-h', h + 'px'); }
+  syncSearchH();
+  window.addEventListener('resize', syncSearchH);
+  // Tab 走到的東西被固定搜尋列蓋住時捲出來（瀏覽器覺得它已經在畫面裡就不會捲）
+  document.addEventListener('keyup', function (ev) {
+    const a = document.activeElement;
+    if (ev.key !== 'Tab' || !a || !a.closest || !a.closest('main') || a.closest('.search, dialog')) return;
+    const r = a.getBoundingClientRect(), s = document.querySelector('.search').getBoundingClientRect();
+    if (s.top <= 0 && r.top < s.bottom + 8) window.scrollBy({ top: r.top - s.bottom - 8, behavior: 'instant' });
+  });
   if (window.parent && window.parent !== window) {
     try { window.parent.postMessage({ type: 'roz-mon-ready' }, '*'); } catch (e) { /* 外面接不到就算了，這一頁自己照常能用 */ }
   }
